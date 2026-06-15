@@ -39,36 +39,35 @@ export default function AdminLoginPage() {
   return (
     <div
       className="min-h-screen flex items-center justify-center p-4"
-      style={{ background: "var(--navy-900)" }}
+      style={{ background: "var(--page-bg)" }}
     >
-      {/* Ambient blobs */}
+      {/* Subtle decorative blobs */}
       <div
-        className="fixed w-96 h-96 rounded-full blur-3xl opacity-10 pointer-events-none"
-        style={{ background: "var(--saffron-500)", top: "-10%", right: "10%" }}
+        className="fixed w-96 h-96 rounded-full opacity-5 pointer-events-none"
+        style={{ background: "var(--saffron-400)", top: "-8%", right: "5%", filter: "blur(80px)" }}
       />
       <div
-        className="fixed w-80 h-80 rounded-full blur-3xl opacity-8 pointer-events-none"
-        style={{ background: "#6366f1", bottom: "5%", left: "5%" }}
+        className="fixed w-80 h-80 rounded-full opacity-5 pointer-events-none"
+        style={{ background: "var(--navy-700)", bottom: "5%", left: "5%", filter: "blur(80px)" }}
       />
 
       <div className="w-full max-w-md relative z-10">
         {/* Logo */}
         <div className="flex flex-col items-center mb-8">
           <div
-            className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4"
-            style={{ background: "linear-gradient(135deg, #FF9933, #ff6b00)" }}
-          >
+            className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4 shadow-lg"
+            style={{ background: "linear-gradient(135deg, var(--saffron-400), var(--saffron-600))" }}>
             <Brain size={28} color="#fff" strokeWidth={2.5} />
           </div>
           <h1
             className="text-2xl font-bold"
-            style={{ fontFamily: "Outfit", color: "var(--white)" }}
+            style={{ fontFamily: "Outfit", color: "var(--navy-900)" }}
           >
             UPSC <span style={{ color: "var(--saffron-500)" }}>DNA</span>
           </h1>
           <div
             className="flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full text-xs font-semibold"
-            style={{ background: "rgba(99,102,241,0.12)", color: "#a5b4fc", border: "1px solid rgba(99,102,241,0.2)" }}
+            style={{ background: "var(--info-bg)", color: "var(--navy-600)", border: "1px solid var(--info-border)" }}
           >
             <ShieldCheck size={12} />
             Admin Panel
@@ -79,7 +78,7 @@ export default function AdminLoginPage() {
         <div className="glass-card p-8">
           <h2
             className="text-xl font-bold mb-1"
-            style={{ fontFamily: "Outfit", color: "var(--white)" }}
+            style={{ fontFamily: "Outfit", color: "var(--navy-900)" }}
           >
             Admin Sign In
           </h2>
@@ -93,7 +92,7 @@ export default function AdminLoginPage() {
               <label
                 htmlFor="admin-email"
                 className="text-xs font-semibold uppercase tracking-wider block mb-2"
-                style={{ color: "var(--gray-300)" }}
+                style={{ color: "var(--gray-600)" }}
               >
                 Email
               </label>
@@ -121,7 +120,7 @@ export default function AdminLoginPage() {
               <label
                 htmlFor="admin-password"
                 className="text-xs font-semibold uppercase tracking-wider block mb-2"
-                style={{ color: "var(--gray-300)" }}
+                style={{ color: "var(--gray-600)" }}
               >
                 Password
               </label>
@@ -156,8 +155,7 @@ export default function AdminLoginPage() {
             {error && (
               <div
                 className="flex items-center gap-2 px-4 py-3 rounded-xl text-sm"
-                style={{ background: "rgba(239,68,68,0.08)", color: "#fca5a5", border: "1px solid rgba(239,68,68,0.2)" }}
-              >
+                style={{ background: "var(--danger-bg)", color: "var(--danger)", border: "1px solid var(--danger-border)" }}>
                 <AlertCircle size={14} className="flex-shrink-0" />
                 {error}
               </div>
@@ -178,7 +176,7 @@ export default function AdminLoginPage() {
           </form>
         </div>
 
-        <p className="text-center text-xs mt-4" style={{ color: "var(--gray-500)" }}>
+        <p className="text-center text-xs mt-4" style={{ color: "var(--gray-400)" }}>
           This area is restricted to authorized administrators only.
         </p>
       </div>

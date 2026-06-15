@@ -11,6 +11,19 @@ import {
   ChevronDown,
 } from "lucide-react";
 
+/* ── palette ── */
+const navy   = "#0a1628";
+const orange = "#e8720c";
+const gray50 = "#f8fafc";
+const gray100= "#f1f5f9";
+const gray200= "#e2e8f0";
+const gray400= "#94a3b8";
+const gray500= "#64748b";
+const gray700= "#334155";
+const white  = "#ffffff";
+const sans   = "'Inter', -apple-system, sans-serif";
+const head   = "'Outfit', 'Inter', sans-serif";
+
 const sidebarItems = [
   { icon: LayoutDashboard, label: "Dashboard",        href: "/dashboard" },
   { icon: BookOpen,        label: "PYQ Engine",       href: "/dashboard/pyq" },
@@ -47,7 +60,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     return unsub;
   }, []);
 
-  // Close avatar dropdown on outside click
   useEffect(() => {
     const handler = (e: MouseEvent) => {
       if (avatarRef.current && !avatarRef.current.contains(e.target as Node)) {
@@ -66,194 +78,293 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const SidebarContent = () => (
     <>
       {/* Logo */}
-      <div className="flex items-center gap-2.5 px-4 h-16 border-b flex-shrink-0"
-        style={{ borderColor: "rgba(99, 102, 241, 0.1)" }}>
-        <div className="flex items-center justify-center w-8 h-8 rounded-lg flex-shrink-0"
-          style={{ background: "linear-gradient(135deg, #FF9933, #ff6b00)" }}>
-          <Brain size={18} color="#fff" strokeWidth={2.5} />
+      <div style={{
+        display: "flex", alignItems: "center", gap: 10,
+        padding: "0 16px", height: 62,
+        borderBottom: "1px solid rgba(255,255,255,0.07)",
+        flexShrink: 0,
+      }}>
+        <div style={{
+          width: 32, height: 32, borderRadius: 8, flexShrink: 0,
+          background: `linear-gradient(135deg, #f97316, ${orange})`,
+          display: "flex", alignItems: "center", justifyContent: "center",
+        }}>
+          <Brain size={16} color="#fff" strokeWidth={2.5} />
         </div>
         {!collapsed && (
-          <span className="text-base font-bold tracking-tight whitespace-nowrap"
-            style={{ fontFamily: "Outfit, sans-serif", color: "var(--white)" }}>
-            UPSC <span style={{ color: "var(--saffron-500)" }}>DNA</span>
-          </span>
+          <div style={{ lineHeight: 1.1 }}>
+            <span style={{ fontFamily: head, fontWeight: 700, fontSize: "0.95rem", color: white }}>
+              UPSC <span style={{ color: orange }}>DNA</span>
+            </span>
+            <div style={{ fontFamily: sans, fontSize: "0.55rem", color: "rgba(255,255,255,0.35)", letterSpacing: "0.06em", textTransform: "uppercase" }}>
+              Train for Uncertainty
+            </div>
+          </div>
         )}
       </div>
 
+      {/* Section label */}
+      {!collapsed && (
+        <div style={{ padding: "16px 16px 6px", fontFamily: sans, fontSize: "0.6rem", fontWeight: 700, color: "rgba(255,255,255,0.28)", letterSpacing: "0.12em", textTransform: "uppercase" }}>
+          Navigation
+        </div>
+      )}
+
       {/* Nav Items */}
-      <nav className="flex-1 py-4 px-3 flex flex-col gap-1 overflow-y-auto no-scrollbar">
+      <nav style={{ flex: 1, padding: "6px 10px", display: "flex", flexDirection: "column", gap: 2, overflowY: "auto" }}>
         {sidebarItems.map((item) => {
           const isActive = pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(item.href));
           const Icon = item.icon;
           return (
             <a key={item.label} href={item.href}
-              className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200"
-              style={{
-                background: isActive ? "rgba(255, 153, 51, 0.12)" : "transparent",
-                color: isActive ? "var(--saffron-400)" : "var(--gray-300)",
-                borderLeft: isActive ? "3px solid var(--saffron-500)" : "3px solid transparent",
-              }}
-              onMouseEnter={(e) => { if (!isActive) { e.currentTarget.style.background = "rgba(99, 102, 241, 0.08)"; e.currentTarget.style.color = "var(--white)"; } }}
-              onMouseLeave={(e) => { if (!isActive) { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "var(--gray-300)"; } }}
               title={collapsed ? item.label : undefined}
+              style={{
+                display: "flex", alignItems: "center", gap: 10,
+                padding: "9px 12px", borderRadius: 8,
+                fontFamily: sans, fontSize: "0.82rem", fontWeight: 500,
+                background: isActive ? "rgba(232,114,12,0.14)" : "transparent",
+                color: isActive ? orange : "rgba(255,255,255,0.6)",
+                borderLeft: `3px solid ${isActive ? orange : "transparent"}`,
+                textDecoration: "none",
+                transition: "all 0.18s ease",
+                whiteSpace: "nowrap",
+              }}
+              onMouseEnter={e => { if (!isActive) { e.currentTarget.style.background = "rgba(255,255,255,0.06)"; e.currentTarget.style.color = white; } }}
+              onMouseLeave={e => { if (!isActive) { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "rgba(255,255,255,0.6)"; } }}
             >
-              <Icon size={18} className="flex-shrink-0" />
+              <Icon size={17} style={{ flexShrink: 0 }} />
               {!collapsed && <span>{item.label}</span>}
             </a>
           );
         })}
       </nav>
 
-      {/* User Info + Logout */}
-      <div className="px-3 pb-3 flex flex-col gap-2">
+      {/* Bottom section */}
+      <div style={{ padding: "10px", borderTop: "1px solid rgba(255,255,255,0.07)", display: "flex", flexDirection: "column", gap: 6 }}>
+        {/* User card */}
         {!collapsed && (
-          <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl"
-            style={{ background: "rgba(99,102,241,0.06)", border: "1px solid rgba(99,102,241,0.1)" }}>
-            <div className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0"
-              style={{ background: "linear-gradient(135deg,rgba(255,153,51,0.4),rgba(99,102,241,0.4))", color: "#fff" }}>
+          <div style={{
+            display: "flex", alignItems: "center", gap: 9,
+            padding: "8px 10px", borderRadius: 8,
+            background: "rgba(255,255,255,0.05)",
+            border: "1px solid rgba(255,255,255,0.08)",
+          }}>
+            <div style={{
+              width: 28, height: 28, borderRadius: "50%", flexShrink: 0,
+              background: `linear-gradient(135deg, rgba(232,114,12,0.5), rgba(249,115,22,0.4))`,
+              display: "flex", alignItems: "center", justifyContent: "center",
+              fontFamily: sans, fontSize: "0.7rem", fontWeight: 700, color: white,
+            }}>
               {getInitials(user)}
             </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-xs font-semibold truncate" style={{ color: "var(--white)" }}>{getDisplayName(user)}</p>
-              <p className="text-[10px] truncate" style={{ color: "var(--gray-500)" }}>{user?.email ?? ""}</p>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <p style={{ fontFamily: sans, fontSize: "0.78rem", fontWeight: 600, color: white, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                {getDisplayName(user)}
+              </p>
+              <p style={{ fontFamily: sans, fontSize: "0.65rem", color: "rgba(255,255,255,0.35)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                {user?.email ?? ""}
+              </p>
             </div>
           </div>
         )}
 
         {/* Upgrade CTA */}
         {!collapsed && (
-          <a href="/upgrade"
-            className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold w-full"
-            style={{ background: "linear-gradient(135deg,rgba(255,153,51,0.15),rgba(99,102,241,0.1))", border: "1px solid rgba(255,153,51,0.25)", color: "var(--saffron-400)" }}>
+          <a href="/upgrade" style={{
+            display: "flex", alignItems: "center", gap: 7,
+            padding: "8px 10px", borderRadius: 8,
+            fontFamily: sans, fontSize: "0.75rem", fontWeight: 600,
+            background: "rgba(232,114,12,0.12)",
+            border: "1px solid rgba(232,114,12,0.25)",
+            color: orange, textDecoration: "none",
+            transition: "all 0.18s",
+          }}
+          onMouseEnter={e => { e.currentTarget.style.background = "rgba(232,114,12,0.2)"; }}
+          onMouseLeave={e => { e.currentTarget.style.background = "rgba(232,114,12,0.12)"; }}>
             <Zap size={13} /> Upgrade to Pro
           </a>
         )}
 
-        {/* Logout button */}
+        {/* Logout */}
         <button onClick={handleLogout}
-          className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium w-full transition-all"
-          style={{ color: "#fca5a5" }}
-          onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(239,68,68,0.08)"; }}
-          onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}
           title={collapsed ? "Sign Out" : undefined}
-        >
-          <LogOut size={16} className="flex-shrink-0" />
+          style={{
+            display: "flex", alignItems: "center", gap: 8,
+            padding: "8px 10px", borderRadius: 8, width: "100%", textAlign: "left",
+            fontFamily: sans, fontSize: "0.78rem", fontWeight: 500,
+            background: "transparent", border: "none", cursor: "pointer",
+            color: "#fca5a5", transition: "background 0.18s",
+          }}
+          onMouseEnter={e => { e.currentTarget.style.background = "rgba(239,68,68,0.08)"; }}
+          onMouseLeave={e => { e.currentTarget.style.background = "transparent"; }}>
+          <LogOut size={15} style={{ flexShrink: 0 }} />
           {!collapsed && <span>Sign Out</span>}
         </button>
       </div>
 
-      {/* Collapse Toggle (desktop only) */}
-      <div className="hidden lg:flex items-center justify-center py-3 border-t"
-        style={{ borderColor: "rgba(99, 102, 241, 0.1)" }}>
-        <button onClick={() => setCollapsed(!collapsed)}
-          className="flex items-center justify-center w-8 h-8 rounded-lg transition-colors"
-          style={{ color: "var(--gray-500)" }}
-          onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(99, 102, 241, 0.1)"; }}
-          onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}>
-          {collapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
+      {/* Collapse toggle */}
+      <div style={{
+        borderTop: "1px solid rgba(255,255,255,0.07)",
+        display: "flex", alignItems: "center", justifyContent: "center", padding: "10px",
+      }}>
+        <button onClick={() => setCollapsed(!collapsed)} style={{
+          display: "flex", alignItems: "center", justifyContent: "center",
+          width: 30, height: 30, borderRadius: 7,
+          background: "transparent", border: "none", cursor: "pointer",
+          color: "rgba(255,255,255,0.3)", transition: "all 0.18s",
+        }}
+        onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.08)"; e.currentTarget.style.color = white; }}
+        onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "rgba(255,255,255,0.3)"; }}>
+          {collapsed ? <ChevronRight size={15} /> : <ChevronLeft size={15} />}
         </button>
       </div>
     </>
   );
 
   return (
-    <div className="flex h-screen overflow-hidden" style={{ background: "var(--navy-900)" }}>
+    <div style={{ display: "flex", height: "100svh", overflow: "hidden", background: gray50 }}>
+
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex flex-col flex-shrink-0 transition-all duration-300"
-        style={{ width: collapsed ? 72 : 240, background: "var(--navy-950)", borderRight: "1px solid rgba(99, 102, 241, 0.1)" }}>
+      <aside style={{
+        width: collapsed ? 68 : 236,
+        background: navy,
+        display: "flex", flexDirection: "column",
+        flexShrink: 0,
+        transition: "width 0.25s ease",
+        borderRight: "1px solid rgba(255,255,255,0.06)",
+      }}>
         <SidebarContent />
       </aside>
 
-      {/* Mobile Sidebar Overlay */}
+      {/* Mobile Sidebar */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
-          <aside className="absolute top-0 left-0 w-64 h-full flex flex-col"
-            style={{ background: "var(--navy-950)", borderRight: "1px solid rgba(99, 102, 241, 0.1)" }}>
-            <div className="flex items-center justify-between px-4 h-16 border-b flex-shrink-0"
-              style={{ borderColor: "rgba(99, 102, 241, 0.1)" }}>
-              <span className="text-base font-bold" style={{ fontFamily: "Outfit", color: "var(--white)" }}>
-                UPSC <span style={{ color: "var(--saffron-500)" }}>DNA</span>
+        <div style={{ position: "fixed", inset: 0, zIndex: 50 }}>
+          <div style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.5)", backdropFilter: "blur(4px)" }}
+            onClick={() => setMobileOpen(false)} />
+          <aside style={{
+            position: "absolute", top: 0, left: 0, width: 240, height: "100%",
+            background: navy, display: "flex", flexDirection: "column",
+            borderRight: "1px solid rgba(255,255,255,0.06)",
+          }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 16px", height: 62, borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
+              <span style={{ fontFamily: head, fontWeight: 700, fontSize: "0.95rem", color: white }}>
+                UPSC <span style={{ color: orange }}>DNA</span>
               </span>
-              <button onClick={() => setMobileOpen(false)} style={{ color: "var(--gray-400)" }}><X size={20} /></button>
+              <button onClick={() => setMobileOpen(false)} style={{ background: "none", border: "none", cursor: "pointer", color: "rgba(255,255,255,0.5)" }}>
+                <X size={18} />
+              </button>
             </div>
             <SidebarContent />
           </aside>
         </div>
       )}
 
-      {/* Main Area */}
-      <div className="flex-1 flex flex-col min-w-0">
+      {/* Main area */}
+      <div style={{ flex: 1, display: "flex", flexDirection: "column", minWidth: 0 }}>
+
         {/* Top Bar */}
-        <header className="flex items-center justify-between h-16 px-4 md:px-6 border-b flex-shrink-0"
-          style={{ background: "rgba(10, 15, 30, 0.6)", backdropFilter: "blur(12px)", borderColor: "rgba(99, 102, 241, 0.1)" }}>
-          <div className="flex items-center gap-3">
-            <button className="lg:hidden flex items-center justify-center w-9 h-9 rounded-lg"
-              style={{ color: "var(--gray-300)" }} onClick={() => setMobileOpen(true)}>
+        <header style={{
+          display: "flex", alignItems: "center", justifyContent: "space-between",
+          height: 62, padding: "0 20px 0 24px",
+          background: white, flexShrink: 0,
+          borderBottom: `1px solid ${gray200}`,
+          boxShadow: "0 1px 4px rgba(0,0,0,0.04)",
+        }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <button onClick={() => setMobileOpen(true)} style={{
+              display: "none", background: "none", border: "none", cursor: "pointer",
+              color: gray700, padding: 4,
+            }}>
               <Menu size={20} />
             </button>
-            <div className="hidden sm:block">
-              <h2 className="text-sm font-semibold" style={{ color: "var(--white)", fontFamily: "Outfit, sans-serif" }}>
+            <div>
+              <h2 style={{ fontFamily: head, fontWeight: 700, fontSize: "0.9rem", color: navy, margin: 0 }}>
                 Welcome back, {getDisplayName(user)}
               </h2>
-              <p className="text-xs" style={{ color: "var(--gray-500)" }}>Keep pushing through the uncertainty</p>
+              <p style={{ fontFamily: sans, fontSize: "0.72rem", color: gray500, margin: 0 }}>
+                Keep pushing through the uncertainty
+              </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            {/* Streak */}
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg"
-              style={{ background: "rgba(255, 153, 51, 0.1)", border: "1px solid rgba(255, 153, 51, 0.2)" }}>
-              <Flame size={14} style={{ color: "var(--saffron-500)" }} />
-              <span className="text-xs font-bold" style={{ color: "var(--saffron-400)" }}>0</span>
-              <span className="text-xs hidden sm:inline" style={{ color: "var(--saffron-400)" }}>day streak</span>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            {/* Streak badge */}
+            <div style={{
+              display: "flex", alignItems: "center", gap: 5,
+              padding: "5px 12px", borderRadius: 20,
+              background: "#fff7ed", border: "1px solid #fed7aa",
+            }}>
+              <Flame size={13} style={{ color: orange }} />
+              <span style={{ fontFamily: sans, fontSize: "0.75rem", fontWeight: 700, color: orange }}>0</span>
+              <span style={{ fontFamily: sans, fontSize: "0.72rem", color: "#c2410c" }}>day streak</span>
             </div>
 
             {/* Notifications */}
-            <button className="relative flex items-center justify-center w-9 h-9 rounded-lg transition-colors"
-              style={{ color: "var(--gray-300)" }}
-              onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(99, 102, 241, 0.1)"; }}
-              onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}>
-              <Bell size={18} />
+            <button style={{
+              width: 36, height: 36, borderRadius: 9,
+              display: "flex", alignItems: "center", justifyContent: "center",
+              background: "transparent", border: `1px solid ${gray200}`, cursor: "pointer",
+              color: gray500, transition: "all 0.18s",
+            }}
+            onMouseEnter={e => { e.currentTarget.style.background = gray100; e.currentTarget.style.color = navy; }}
+            onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = gray500; }}>
+              <Bell size={16} />
             </button>
 
-            {/* Avatar + Dropdown */}
-            <div ref={avatarRef} className="relative">
-              <button
-                onClick={() => setAvatarOpen(!avatarOpen)}
-                className="flex items-center gap-2 px-2 py-1.5 rounded-xl transition-all"
-                style={{ background: avatarOpen ? "rgba(99,102,241,0.12)" : "transparent", border: "1px solid rgba(99,102,241,0.15)" }}
-              >
-                <div className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold"
-                  style={{ background: "linear-gradient(135deg,rgba(255,153,51,0.4),rgba(99,102,241,0.4))", color: "#fff" }}>
+            {/* Avatar dropdown */}
+            <div ref={avatarRef} style={{ position: "relative" }}>
+              <button onClick={() => setAvatarOpen(!avatarOpen)} style={{
+                display: "flex", alignItems: "center", gap: 8,
+                padding: "5px 10px 5px 6px", borderRadius: 9,
+                background: avatarOpen ? gray100 : "transparent",
+                border: `1px solid ${avatarOpen ? gray200 : gray200}`,
+                cursor: "pointer", transition: "all 0.18s",
+              }}>
+                <div style={{
+                  width: 28, height: 28, borderRadius: "50%",
+                  background: `linear-gradient(135deg, ${orange}, #f97316)`,
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  fontFamily: sans, fontSize: "0.72rem", fontWeight: 700, color: white,
+                }}>
                   {getInitials(user)}
                 </div>
-                <span className="text-xs font-medium hidden sm:block max-w-[100px] truncate" style={{ color: "var(--gray-200)" }}>
+                <span style={{ fontFamily: sans, fontSize: "0.78rem", fontWeight: 600, color: gray700, maxWidth: 100, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                   {getDisplayName(user)}
                 </span>
-                <ChevronDown size={12} style={{ color: "var(--gray-500)" }} />
+                <ChevronDown size={12} style={{ color: gray400 }} />
               </button>
 
               {avatarOpen && (
-                <div className="absolute right-0 top-full mt-2 w-52 rounded-xl overflow-hidden shadow-2xl z-50"
-                  style={{ background: "#0d1b3e", border: "1px solid rgba(99,102,241,0.2)" }}>
-                  <div className="px-4 py-3 border-b" style={{ borderColor: "rgba(99,102,241,0.1)" }}>
-                    <p className="text-xs font-semibold" style={{ color: "var(--white)" }}>{getDisplayName(user)}</p>
-                    <p className="text-[10px]" style={{ color: "var(--gray-500)" }}>{user?.email}</p>
+                <div style={{
+                  position: "absolute", right: 0, top: "calc(100% + 8px)",
+                  width: 210, borderRadius: 12, overflow: "hidden",
+                  background: white, border: `1px solid ${gray200}`,
+                  boxShadow: "0 8px 30px rgba(0,0,0,0.12)", zIndex: 50,
+                }}>
+                  <div style={{ padding: "12px 16px", borderBottom: `1px solid ${gray100}` }}>
+                    <p style={{ fontFamily: sans, fontSize: "0.8rem", fontWeight: 600, color: navy }}>{getDisplayName(user)}</p>
+                    <p style={{ fontFamily: sans, fontSize: "0.68rem", color: gray500 }}>{user?.email}</p>
                   </div>
-                  <div className="p-2">
-                    <a href="/dashboard/settings"
-                      className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors w-full text-left"
-                      style={{ color: "var(--gray-300)" }}
-                      onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(99,102,241,0.08)"; }}
-                      onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}>
-                      <UserIcon size={14} /> Profile & Settings
+                  <div style={{ padding: 6 }}>
+                    <a href="/dashboard/settings" style={{
+                      display: "flex", alignItems: "center", gap: 9,
+                      padding: "8px 10px", borderRadius: 7,
+                      fontFamily: sans, fontSize: "0.82rem", color: gray700,
+                      textDecoration: "none", transition: "background 0.15s",
+                    }}
+                    onMouseEnter={e => { e.currentTarget.style.background = gray50; }}
+                    onMouseLeave={e => { e.currentTarget.style.background = "transparent"; }}>
+                      <UserIcon size={14} /> Profile &amp; Settings
                     </a>
-                    <button onClick={handleLogout}
-                      className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors w-full text-left"
-                      style={{ color: "#fca5a5" }}
-                      onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(239,68,68,0.08)"; }}
-                      onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}>
+                    <button onClick={handleLogout} style={{
+                      display: "flex", alignItems: "center", gap: 9,
+                      padding: "8px 10px", borderRadius: 7, width: "100%", textAlign: "left",
+                      fontFamily: sans, fontSize: "0.82rem", color: "#dc2626",
+                      background: "transparent", border: "none", cursor: "pointer",
+                      transition: "background 0.15s",
+                    }}
+                    onMouseEnter={e => { e.currentTarget.style.background = "#fef2f2"; }}
+                    onMouseLeave={e => { e.currentTarget.style.background = "transparent"; }}>
                       <LogOut size={14} /> Sign Out
                     </button>
                   </div>
@@ -264,7 +375,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         </header>
 
         {/* Page Content */}
-        <main className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8">
+        <main style={{ flex: 1, overflowY: "auto", padding: "24px 28px", background: gray50 }}>
           {children}
         </main>
       </div>

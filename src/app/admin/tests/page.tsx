@@ -97,22 +97,21 @@ function TestFormModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative glass-card w-full max-w-2xl max-h-[90vh] overflow-y-auto"
-        style={{ background: "#0a0f1e" }}>
+      <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
+      <div className="relative bg-white w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-gray-200 shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b"
-          style={{ borderColor: "rgba(99,102,241,0.12)" }}>
-          <h2 className="text-base font-bold" style={{ fontFamily: "Outfit", color: "var(--white)" }}>
+          style={{ borderColor: "var(--gray-100)" }}>
+          <h2 className="text-base font-bold" style={{ fontFamily: "Outfit", color: "var(--navy-900)" }}>
             {initial ? "Edit Test Series" : "Create New Test Series"}
           </h2>
-          <button onClick={onClose} style={{ color: "var(--gray-500)" }}><X size={18} /></button>
+          <button onClick={onClose} style={{ color: "var(--gray-400)" }}><X size={18} /></button>
         </div>
 
         <form onSubmit={handleSave} className="p-6 flex flex-col gap-5">
           {error && (
             <div className="flex items-center gap-2 text-xs px-3 py-2 rounded-xl"
-              style={{ background: "rgba(239,68,68,0.1)", color: "#fca5a5" }}>
+              style={{ background: "var(--danger-bg)", color: "var(--danger)", border: "1px solid var(--danger-border)" }}>
               <AlertCircle size={13} /> {error}
             </div>
           )}
@@ -126,9 +125,9 @@ function TestFormModal({
                   onClick={() => { set("type", opt.value); set("topic", ""); }}
                   className="text-left px-4 py-3 rounded-xl text-sm transition-all"
                   style={{
-                    background: form.type === opt.value ? "rgba(255,153,51,0.12)" : "rgba(99,102,241,0.05)",
-                    border: `1.5px solid ${form.type === opt.value ? "rgba(255,153,51,0.4)" : "rgba(99,102,241,0.12)"}`,
-                    color: form.type === opt.value ? "var(--saffron-400)" : "var(--gray-400)",
+                    background: form.type === opt.value ? "#fff7ed" : "var(--gray-50)",
+                    border: `1.5px solid ${form.type === opt.value ? "var(--saffron-300)" : "var(--gray-200)"}`,
+                    color: form.type === opt.value ? "var(--saffron-600)" : "var(--gray-600)",
                   }}>
                   <p className="font-semibold text-xs mb-0.5">{opt.label}</p>
                   <p className="text-[11px] opacity-70">{opt.desc}</p>
@@ -216,8 +215,8 @@ function TestFormModal({
           {/* Preview question count */}
           <div className="flex items-center gap-3">
             <button type="button" onClick={handlePreview} disabled={!form.subject || previewing}
-              className="flex items-center gap-2 text-xs px-3 py-2 rounded-lg"
-              style={{ background: "rgba(99,102,241,0.08)", color: "#a5b4fc", border: "1px solid rgba(99,102,241,0.2)" }}>
+              className="flex items-center gap-2 text-xs px-3 py-2 rounded-lg font-semibold"
+              style={{ background: "var(--info-bg)", color: "var(--navy-600)", border: "1px solid var(--info-border)" }}>
               {previewing ? <Loader2 size={12} className="animate-spin" /> : <Eye size={12} />}
               Preview Available Questions
             </button>
@@ -239,8 +238,8 @@ function TestFormModal({
               <span className="text-xs" style={{ color: "var(--gray-300)" }}>Publish immediately</span>
             </label>
             <div className="flex gap-2 ml-auto">
-              <button type="button" onClick={onClose} className="text-sm px-4 py-2 rounded-xl"
-                style={{ background: "rgba(99,102,241,0.06)", color: "var(--gray-400)" }}>Cancel</button>
+            <button type="button" onClick={onClose} className="text-sm px-4 py-2 rounded-xl font-semibold"
+                style={{ background: "var(--gray-100)", color: "var(--gray-600)" }}>Cancel</button>
               <button type="submit" disabled={saving} className="btn-primary text-sm px-5 py-2 flex items-center gap-2">
                 {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
                 {saving ? "Saving…" : (initial ? "Update Test" : "Create Test")}
@@ -299,13 +298,13 @@ export default function AdminTestsPage() {
   };
 
   return (
-    <div className="flex min-h-screen" style={{ background: "var(--navy-900)" }}>
+    <div className="flex min-h-screen" style={{ background: "var(--page-bg)" }}>
       <AdminSidebar />
       <main className="flex-1 overflow-y-auto p-6 lg:p-8">
         {/* Header */}
         <div className="flex items-center justify-between mb-6 flex-wrap gap-4">
           <div>
-            <h1 className="text-xl font-bold" style={{ fontFamily: "Outfit", color: "var(--white)" }}>Test Series</h1>
+            <h1 className="text-xl font-bold" style={{ fontFamily: "Outfit", color: "var(--navy-900)" }}>Test Series</h1>
             <p className="text-xs" style={{ color: "var(--gray-500)" }}>{tests.length} tests · Questions auto-fetched from the question bank</p>
           </div>
           <button onClick={() => { setEditTarget(undefined); setShowModal(true); }} className="btn-primary text-xs px-4 py-2.5 flex items-center gap-2">
@@ -315,7 +314,7 @@ export default function AdminTestsPage() {
 
         {error && (
           <div className="flex items-center gap-2 text-xs px-4 py-3 rounded-xl mb-4"
-            style={{ background: "rgba(239,68,68,0.08)", color: "#fca5a5" }}>
+            style={{ background: "var(--danger-bg)", color: "var(--danger)", border: "1px solid var(--danger-border)" }}>
             <AlertCircle size={13} /> {error}
           </div>
         )}
@@ -326,8 +325,8 @@ export default function AdminTestsPage() {
           </div>
         ) : tests.length === 0 ? (
           <div className="glass-card p-10 text-center">
-            <ClipboardList size={32} className="mx-auto mb-3" style={{ color: "var(--gray-600)" }} />
-            <p className="font-semibold mb-1" style={{ color: "var(--white)" }}>No tests yet</p>
+            <ClipboardList size={32} className="mx-auto mb-3" style={{ color: "var(--gray-300)" }} />
+            <p className="font-semibold mb-1" style={{ color: "var(--navy-900)" }}>No tests yet</p>
             <p className="text-xs mb-4" style={{ color: "var(--gray-500)" }}>Create your first test series from the question bank</p>
             <button onClick={() => setShowModal(true)} className="btn-primary text-xs px-4 py-2">
               <PlusCircle size={13} /> Create First Test
@@ -337,35 +336,36 @@ export default function AdminTestsPage() {
           <div className="glass-card overflow-hidden">
             <table className="w-full">
               <thead>
-                <tr style={{ background: "rgba(99,102,241,0.05)", borderBottom: "1px solid rgba(99,102,241,0.1)" }}>
+                <tr style={{ background: "var(--gray-50)", borderBottom: "1.5px solid var(--gray-100)" }}>
                   {["Test", "Type", "Subject / Topic", "Qs · Duration", "Status", "Actions"].map(h => (
                     <th key={h} className="text-left py-3 px-4 text-[11px] font-semibold uppercase tracking-wider"
-                      style={{ color: "var(--gray-400)" }}>{h}</th>
+                      style={{ color: "var(--gray-500)" }}>{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {tests.map(test => (
-                  <tr key={test.id} className="border-b" style={{ borderColor: "rgba(99,102,241,0.06)" }}>
+                  <tr key={test.id} className="border-b" style={{ borderColor: "var(--gray-100)" }}>
                     <td className="py-3.5 px-4">
-                      <p className="text-sm font-semibold" style={{ color: "var(--white)" }}>{test.title}</p>
+                      <p className="text-sm font-semibold" style={{ color: "var(--navy-900)" }}>{test.title}</p>
                       <p className="text-[11px] mt-0.5 line-clamp-1" style={{ color: "var(--gray-500)" }}>{test.description}</p>
                     </td>
                     <td className="py-3.5 px-4">
                       <span className="text-[11px] px-2 py-0.5 rounded-full font-semibold"
                         style={{
-                          background: test.type === "full-length" ? "rgba(255,153,51,0.1)" : "rgba(99,102,241,0.1)",
-                          color: test.type === "full-length" ? "#ff9933" : "#a5b4fc",
+                          background: test.type === "full-length" ? "#fff7ed" : "var(--info-bg)",
+                          color: test.type === "full-length" ? "var(--saffron-600)" : "var(--navy-600)",
+                          border: `1px solid ${test.type === "full-length" ? "var(--saffron-200)" : "var(--info-border)"}`,
                         }}>
                         {test.type === "full-length" ? "Full-Length" : "Topic Test"}
                       </span>
                     </td>
-                    <td className="py-3.5 px-4 text-xs" style={{ color: "var(--gray-300)" }}>
+                    <td className="py-3.5 px-4 text-xs" style={{ color: "var(--gray-700)" }}>
                       <div className="flex items-center gap-1"><BookOpen size={11} /> {test.subject}</div>
-                      {test.topic && <div className="flex items-center gap-1 mt-0.5"><Tag size={11} style={{ color: "var(--gray-500)" }} /><span style={{ color: "var(--gray-500)" }}>{test.topic}</span></div>}
-                      {test.exam && <div className="flex items-center gap-1 mt-0.5"><Globe size={11} style={{ color: "var(--gray-500)" }} /><span style={{ color: "var(--gray-500)" }}>{test.exam}</span></div>}
+                      {test.topic && <div className="flex items-center gap-1 mt-0.5"><Tag size={11} style={{ color: "var(--gray-400)" }} /><span style={{ color: "var(--gray-500)" }}>{test.topic}</span></div>}
+                      {test.exam && <div className="flex items-center gap-1 mt-0.5"><Globe size={11} style={{ color: "var(--gray-400)" }} /><span style={{ color: "var(--gray-500)" }}>{test.exam}</span></div>}
                     </td>
-                    <td className="py-3.5 px-4 text-xs" style={{ color: "var(--gray-400)" }}>
+                    <td className="py-3.5 px-4 text-xs" style={{ color: "var(--gray-600)" }}>
                       <div className="flex items-center gap-1"><Target size={11} /> {test.questionCount} Qs</div>
                       <div className="flex items-center gap-1 mt-0.5"><Clock size={11} /> {test.duration} min</div>
                     </td>
@@ -373,8 +373,9 @@ export default function AdminTestsPage() {
                       <button onClick={() => handleToggle(test)}
                         className="flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-full font-semibold"
                         style={{
-                          background: test.isPublished ? "rgba(16,185,129,0.1)" : "rgba(99,102,241,0.08)",
-                          color: test.isPublished ? "#6ee7b7" : "var(--gray-500)",
+                          background: test.isPublished ? "var(--success-bg)" : "var(--gray-100)",
+                          color: test.isPublished ? "var(--success)" : "var(--gray-500)",
+                          border: `1px solid ${test.isPublished ? "var(--success-border)" : "var(--gray-200)"}`,
                         }}>
                         {test.isPublished ? <Eye size={11} /> : <EyeOff size={11} />}
                         {test.isPublished ? "Published" : "Draft"}
@@ -384,12 +385,12 @@ export default function AdminTestsPage() {
                       <div className="flex items-center gap-1.5">
                         <button onClick={() => { setEditTarget(test); setShowModal(true); }}
                           className="w-7 h-7 rounded-lg flex items-center justify-center"
-                          style={{ background: "rgba(99,102,241,0.1)", color: "#a5b4fc" }}>
+                          style={{ background: "var(--info-bg)", color: "var(--navy-600)", border: "1px solid var(--info-border)" }}>
                           <Edit3 size={13} />
                         </button>
                         <button onClick={() => handleDelete(test.id)} disabled={deleting === test.id}
                           className="w-7 h-7 rounded-lg flex items-center justify-center"
-                          style={{ background: "rgba(239,68,68,0.08)", color: "#fca5a5" }}>
+                          style={{ background: "var(--danger-bg)", color: "var(--danger)", border: "1px solid var(--danger-border)" }}>
                           {deleting === test.id ? <Loader2 size={13} className="animate-spin" /> : <Trash2 size={13} />}
                         </button>
                       </div>

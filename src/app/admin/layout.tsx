@@ -27,18 +27,18 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     return (
       <div
         className="min-h-screen flex items-center justify-center"
-        style={{ background: "var(--navy-900)" }}
+        style={{ background: "var(--page-bg)" }}
       >
-        <div className="flex flex-col items-center gap-3">
+        <div className="flex flex-col items-center gap-4">
           <div
             className="w-12 h-12 rounded-xl flex items-center justify-center"
-            style={{ background: "linear-gradient(135deg, #FF9933, #ff6b00)" }}
+            style={{ background: "linear-gradient(135deg, var(--saffron-400), var(--saffron-600))" }}
           >
             <Brain size={24} color="#fff" />
           </div>
-          <div className="flex items-center gap-2" style={{ color: "var(--gray-300)" }}>
-            <Loader2 size={16} className="animate-spin" />
-            <span className="text-sm">Verifying admin access...</span>
+          <div className="flex items-center gap-2" style={{ color: "var(--gray-400)" }}>
+            <Loader2 size={15} className="animate-spin" />
+            <span className="text-sm font-medium" style={{ color: "var(--gray-600)" }}>Verifying admin access...</span>
           </div>
         </div>
       </div>

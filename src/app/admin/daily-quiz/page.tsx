@@ -53,11 +53,11 @@ function QuestionPicker({
           </p>
           {selected.map((sq, i) => (
             <div key={sq.id} className="flex items-start gap-2 px-3 py-2.5 rounded-xl text-xs"
-              style={{ background: "rgba(16,185,129,0.06)", border: "1px solid rgba(16,185,129,0.15)" }}>
-              <span className="flex-shrink-0 font-bold w-4" style={{ color: "#6ee7b7" }}>{i + 1}.</span>
-              <span className="flex-1 line-clamp-2" style={{ color: "var(--gray-200)" }}>{sq.question}</span>
-              <span className="flex-shrink-0 text-[10px] px-1.5 py-0.5 rounded" style={{ background: "rgba(255,153,51,0.1)", color: "#ff9933" }}>{sq.exam}</span>
-              <button onClick={() => onRemove(sq.id)} className="flex-shrink-0" style={{ color: "#fca5a5" }}><X size={13} /></button>
+              style={{ background: "var(--success-bg)", border: "1px solid var(--success-border)" }}>
+              <span className="flex-shrink-0 font-bold w-4" style={{ color: "var(--success)" }}>{i + 1}.</span>
+              <span className="flex-1 line-clamp-2" style={{ color: "var(--gray-700)" }}>{sq.question}</span>
+              <span className="flex-shrink-0 text-[10px] px-1.5 py-0.5 rounded" style={{ background: "#fff7ed", color: "var(--saffron-600)", border: "1px solid var(--saffron-200)" }}>{sq.exam}</span>
+              <button onClick={() => onRemove(sq.id)} className="flex-shrink-0" style={{ color: "var(--danger)" }}><X size={13} /></button>
             </div>
           ))}
         </div>
@@ -85,17 +85,17 @@ function QuestionPicker({
               <button key={res.id} onClick={() => !alreadyAdded && onAdd(res)} disabled={alreadyAdded}
                 className="flex items-start gap-2 px-3 py-2.5 rounded-xl text-xs text-left w-full transition-all"
                 style={{
-                  background: alreadyAdded ? "rgba(16,185,129,0.05)" : "rgba(99,102,241,0.05)",
-                  border: `1px solid ${alreadyAdded ? "rgba(16,185,129,0.2)" : "rgba(99,102,241,0.1)"}`,
-                  opacity: alreadyAdded ? 0.6 : 1,
+                  background: alreadyAdded ? "var(--success-bg)" : "var(--info-bg)",
+                  border: `1px solid ${alreadyAdded ? "var(--success-border)" : "var(--info-border)"}`,
+                  opacity: alreadyAdded ? 0.7 : 1,
                 }}>
-                <span className="flex-1 line-clamp-2" style={{ color: "var(--gray-200)" }}>{res.question}</span>
+                <span className="flex-1 line-clamp-2" style={{ color: "var(--gray-700)" }}>{res.question}</span>
                 <div className="flex flex-col items-end gap-1 flex-shrink-0">
-                  <span className="text-[10px] px-1.5 py-0.5 rounded" style={{ background: "rgba(255,153,51,0.1)", color: "#ff9933" }}>{res.exam}</span>
-                  <span className="text-[10px]" style={{ color: "var(--gray-500)" }}>{res.subject}</span>
+                  <span className="text-[10px] px-1.5 py-0.5 rounded" style={{ background: "#fff7ed", color: "var(--saffron-600)", border: "1px solid var(--saffron-200)" }}>{res.exam}</span>
+                  <span className="text-[10px]" style={{ color: "var(--gray-400)" }}>{res.subject}</span>
                 </div>
                 {!alreadyAdded && (
-                  <PlusCircle size={14} className="flex-shrink-0 mt-0.5" style={{ color: "#a5b4fc" }} />
+                  <PlusCircle size={14} className="flex-shrink-0 mt-0.5" style={{ color: "var(--navy-500)" }} />
                 )}
               </button>
             );
@@ -110,24 +110,25 @@ function QuestionPicker({
 function PastQuizRow({ quiz, onEdit }: { quiz: DailyQuiz; onEdit: (q: DailyQuiz) => void }) {
   return (
     <div className="flex items-center gap-3 px-4 py-3 rounded-xl"
-      style={{ background: "rgba(13,27,62,0.5)", border: "1px solid rgba(99,102,241,0.08)" }}>
+      style={{ background: "var(--gray-50)", border: "1px solid var(--gray-200)" }}>
       <div className="flex-1">
-        <p className="text-sm font-semibold" style={{ color: "var(--white)" }}>{quiz.title}</p>
+        <p className="text-sm font-semibold" style={{ color: "var(--navy-900)" }}>{quiz.title}</p>
         <div className="flex items-center gap-3 mt-0.5">
-          <span className="text-[11px]" style={{ color: "var(--gray-500)" }}>{quiz.date}</span>
-          <span className="text-[11px]" style={{ color: "var(--gray-500)" }}>{quiz.questionIds.length} questions</span>
-          <span className="text-[11px]" style={{ color: "var(--gray-500)" }}><Clock size={10} className="inline mr-0.5" />{quiz.duration} min</span>
+          <span className="text-[11px]" style={{ color: "var(--gray-400)" }}>{quiz.date}</span>
+          <span className="text-[11px]" style={{ color: "var(--gray-400)" }}>{quiz.questionIds.length} questions</span>
+          <span className="text-[11px]" style={{ color: "var(--gray-400)" }}><Clock size={10} className="inline mr-0.5" />{quiz.duration} min</span>
         </div>
       </div>
       <span className="text-[10px] px-2 py-0.5 rounded-full font-semibold"
         style={{
-          background: quiz.isPublished ? "rgba(16,185,129,0.1)" : "rgba(99,102,241,0.08)",
-          color: quiz.isPublished ? "#6ee7b7" : "var(--gray-500)",
+          background: quiz.isPublished ? "var(--success-bg)" : "var(--gray-100)",
+          color: quiz.isPublished ? "var(--success)" : "var(--gray-500)",
+          border: `1px solid ${quiz.isPublished ? "var(--success-border)" : "var(--gray-200)"}`,
         }}>
         {quiz.isPublished ? "Published" : "Draft"}
       </span>
-      <button onClick={() => onEdit(quiz)} className="text-xs px-3 py-1.5 rounded-lg"
-        style={{ background: "rgba(99,102,241,0.08)", color: "#a5b4fc" }}>
+      <button onClick={() => onEdit(quiz)} className="text-xs px-3 py-1.5 rounded-lg font-semibold"
+        style={{ background: "var(--info-bg)", color: "var(--navy-600)", border: "1px solid var(--info-border)" }}>
         Edit
       </button>
     </div>
@@ -224,19 +225,19 @@ export default function AdminDailyQuizPage() {
   };
 
   return (
-    <div className="flex min-h-screen" style={{ background: "var(--navy-900)" }}>
+    <div className="flex min-h-screen" style={{ background: "var(--page-bg)" }}>
       <AdminSidebar />
       <main className="flex-1 overflow-y-auto p-6 lg:p-8">
         <div className="max-w-3xl mx-auto">
           {/* Header */}
           <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
             <div>
-              <h1 className="text-xl font-bold" style={{ fontFamily: "Outfit", color: "var(--white)" }}>Daily Quiz</h1>
+              <h1 className="text-xl font-bold" style={{ fontFamily: "Outfit", color: "var(--navy-900)" }}>Daily Quiz</h1>
               <p className="text-xs" style={{ color: "var(--gray-500)" }}>Hand-pick questions from the question bank for each day</p>
             </div>
             <button onClick={() => setShowPast(!showPast)}
-              className="flex items-center gap-2 text-xs px-3 py-2 rounded-lg"
-              style={{ background: "rgba(99,102,241,0.08)", color: "#a5b4fc" }}>
+              className="flex items-center gap-2 text-xs px-3 py-2 rounded-lg font-semibold"
+              style={{ background: "var(--info-bg)", color: "var(--navy-600)", border: "1px solid var(--info-border)" }}>
               {showPast ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
               {showPast ? "Hide" : "Show"} Past Quizzes ({pastQuizzes.length})
             </button>
@@ -245,9 +246,9 @@ export default function AdminDailyQuizPage() {
           {/* Past Quizzes */}
           {showPast && (
             <div className="glass-card p-4 mb-6 flex flex-col gap-2">
-              <p className="text-xs font-semibold mb-1" style={{ color: "var(--gray-400)" }}>Recent Quizzes — click Edit to load</p>
+              <p className="text-xs font-semibold mb-1" style={{ color: "var(--gray-600)" }}>Recent Quizzes — click Edit to load</p>
               {pastQuizzes.length === 0 ? (
-                <p className="text-xs" style={{ color: "var(--gray-500)" }}>No quizzes yet</p>
+                <p className="text-xs" style={{ color: "var(--gray-400)" }}>No quizzes yet</p>
               ) : (
                 pastQuizzes.map(pq => <PastQuizRow key={pq.date} quiz={pq} onEdit={handleEditPast} />)
               )}
@@ -259,13 +260,13 @@ export default function AdminDailyQuizPage() {
             {/* Status messages */}
             {saved && (
               <div className="flex items-center gap-2 text-xs px-3 py-2 rounded-xl"
-                style={{ background: "rgba(16,185,129,0.1)", color: "#6ee7b7" }}>
+                style={{ background: "var(--success-bg)", color: "var(--success)", border: "1px solid var(--success-border)" }}>
                 <CheckCircle size={13} /> Quiz saved successfully!
               </div>
             )}
             {error && (
               <div className="flex items-center gap-2 text-xs px-3 py-2 rounded-xl"
-                style={{ background: "rgba(239,68,68,0.08)", color: "#fca5a5" }}>
+                style={{ background: "var(--danger-bg)", color: "var(--danger)", border: "1px solid var(--danger-border)" }}>
                 <AlertCircle size={13} /> {error}
               </div>
             )}
@@ -306,10 +307,10 @@ export default function AdminDailyQuizPage() {
             </div>
 
             {/* Publish + Save */}
-            <div className="flex items-center gap-4 pt-3 border-t" style={{ borderColor: "rgba(99,102,241,0.08)" }}>
+            <div className="flex items-center gap-4 pt-3 border-t" style={{ borderColor: "var(--gray-100)" }}>
               <label className="flex items-center gap-2 cursor-pointer">
                 <input type="checkbox" checked={publish} onChange={e => setPublish(e.target.checked)} className="w-4 h-4 rounded" />
-                <span className="text-xs" style={{ color: "var(--gray-300)" }}>Publish immediately</span>
+                <span className="text-xs" style={{ color: "var(--gray-600)" }}>Publish immediately</span>
               </label>
               <button onClick={handleSave} disabled={saving} className="btn-primary text-sm px-5 py-2.5 flex items-center gap-2 ml-auto">
                 {saving ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}

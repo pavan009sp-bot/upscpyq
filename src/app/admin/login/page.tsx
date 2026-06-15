@@ -63,7 +63,7 @@ export default function AdminLoginPage() {
             className="text-2xl font-bold"
             style={{ fontFamily: "Outfit", color: "var(--navy-900)" }}
           >
-            UPSC <span style={{ color: "var(--saffron-500)" }}>DNA</span>
+            PYQ<span style={{ color: "var(--saffron-500)" }}>Only</span>
           </h1>
           <div
             className="flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full text-xs font-semibold"
@@ -108,7 +108,7 @@ export default function AdminLoginPage() {
                   autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@upscdna.in"
+                  placeholder="admin@pyqonly.in"
                   className="input-field w-full pl-10 pr-4 py-3 text-sm"
                   required
                 />

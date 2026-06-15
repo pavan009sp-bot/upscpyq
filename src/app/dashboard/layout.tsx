@@ -94,7 +94,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         {!collapsed && (
           <div style={{ lineHeight: 1.1 }}>
             <span style={{ fontFamily: head, fontWeight: 700, fontSize: "0.95rem", color: white }}>
-              UPSC <span style={{ color: orange }}>DNA</span>
+              PYQ<span style={{ color: orange }}>Only</span>
             </span>
             <div style={{ fontFamily: sans, fontSize: "0.55rem", color: "rgba(255,255,255,0.35)", letterSpacing: "0.06em", textTransform: "uppercase" }}>
               Train for Uncertainty
@@ -248,7 +248,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 16px", height: 62, borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
               <span style={{ fontFamily: head, fontWeight: 700, fontSize: "0.95rem", color: white }}>
-                UPSC <span style={{ color: orange }}>DNA</span>
+                PYQ<span style={{ color: orange }}>Only</span>
               </span>
               <button onClick={() => setMobileOpen(false)} style={{ background: "none", border: "none", cursor: "pointer", color: "rgba(255,255,255,0.5)" }}>
                 <X size={18} />

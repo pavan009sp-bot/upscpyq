@@ -17,15 +17,15 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "UPSC DNA — Train for Uncertainty",
+  title: "PYQOnly — UPSC PYQ Analysis & Test Prep",
   description:
-    "India's most intelligent UPSC preparation platform. Train for elimination ability, analytical thinking, conceptual clarity, real exam pressure, and UPSC-level uncertainty.",
+    "India's most intelligent UPSC PYQ preparation platform. Train for elimination ability, analytical thinking, conceptual clarity, real exam pressure, and UPSC-level uncertainty.",
   keywords: [
     "UPSC", "UPSC Preparation", "PYQ", "Previous Year Questions",
-    "UPSC DNA", "Adaptive Test Series", "Current Affairs", "UPSC CSE", "IAS",
+    "PYQOnly", "Adaptive Test Series", "Current Affairs", "UPSC CSE", "IAS",
   ],
   openGraph: {
-    title: "UPSC DNA — Train for Uncertainty",
+    title: "PYQOnly — UPSC PYQ Analysis & Test Prep",
     description: "UPSC cannot always be predicted. But uncertainty can be trained for.",
     type: "website",
   },

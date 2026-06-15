@@ -150,7 +150,7 @@ export default function Navbar() {
                   color: "var(--white)",
                 }}
               >
-                UPSC <span style={{ color: "var(--saffron-500)" }}>DNA</span>
+                PYQ<span style={{ color: "var(--saffron-500)" }}>Only</span>
               </span>
               <button
                 onClick={() => setMobileOpen(false)}

@@ -83,10 +83,10 @@ function Navbar() {
           </div>
           <div style={{ lineHeight: 1.15 }}>
             <div style={{ fontFamily: head, fontWeight: 700, fontSize: "1rem", color: navy, letterSpacing: "-0.01em" }}>
-              UPSC <span style={{ color: orange }}>MINDSET</span>
+              PYQ<span style={{ color: orange }}>Only</span>
             </div>
             <div style={{ fontFamily: sans, fontSize: "0.56rem", color: gray500, letterSpacing: "0.05em", textTransform: "uppercase" }}>
-              Train Your Mind. Handle Uncertainty.
+              Master PYQs. Clear Prelims.
             </div>
           </div>
         </a>
@@ -161,20 +161,19 @@ function Hero() {
   const subjects = ["INDIAN POLITY", "INDIAN ECONOMY", "INDIAN HISTORY", "GEOGRAPHY", "ENVIRONMENT", "ART & CULTURE", "CURRENT AFFAIRS"];
 
   return (
-    <section style={{ background: white, paddingTop: 60, minHeight: "100svh", display: "flex", alignItems: "center" }}>
+    <section style={{ background: white, paddingTop: 60 }}>
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 24px", width: "100%" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 52, alignItems: "center", padding: "44px 0 36px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 44, alignItems: "center", padding: "36px 0 32px" }}>
 
           {/* LEFT */}
           <div style={anim}>
             <Pill>Intelligence-Driven UPSC Preparation</Pill>
 
-            <h1 style={{ fontFamily: head, fontWeight: 800, fontSize: "clamp(2rem, 3.8vw, 3.2rem)", color: navy, lineHeight: 1.13, letterSpacing: "-0.02em", margin: "0 0 2px" }}>
-              UPSC Doesn&apos;t Test<br />
-              Only Knowledge.<br />
+            <h1 style={{ fontFamily: head, fontWeight: 800, fontSize: "clamp(1.75rem, 3vw, 2.6rem)", color: navy, lineHeight: 1.18, letterSpacing: "-0.02em", margin: "0 0 2px" }}>
+              UPSC Doesn&apos;t Test Only Knowledge.<br />
               It Tests You Under
             </h1>
-            <h1 style={{ fontFamily: head, fontWeight: 800, fontSize: "clamp(2rem, 3.8vw, 3.2rem)", color: orange, lineHeight: 1.1, letterSpacing: "-0.01em", margin: "0 0 18px" }}>
+            <h1 style={{ fontFamily: head, fontWeight: 800, fontSize: "clamp(1.75rem, 3vw, 2.6rem)", color: orange, lineHeight: 1.1, letterSpacing: "-0.01em", margin: "0 0 16px" }}>
               Uncertainty.
             </h1>
 
@@ -213,9 +212,9 @@ function Hero() {
           {/* RIGHT — image */}
           <div style={{ ...anim, transitionDelay: "0.1s", position: "relative" }}>
             {/* Main image */}
-            <div style={{ borderRadius: 16, overflow: "hidden", boxShadow: "0 20px 56px rgba(10,22,40,0.18)" }}>
+            <div style={{ borderRadius: 16, overflow: "hidden", boxShadow: "0 20px 56px rgba(10,22,40,0.18)", position: "relative" }}>
               <Image src="/hero-desk.png" alt="UPSC aspirant studying at desk" width={620} height={430}
-                style={{ width: "100%", height: 420, objectFit: "cover", display: "block" }} priority />
+                style={{ width: "100%", height: 360, objectFit: "cover", display: "block" }} priority />
 
               {/* Subject stack overlay */}
               <div style={{ position: "absolute", top: 16, left: 16, background: "rgba(10,22,40,0.9)", borderRadius: 10, padding: "10px 14px", backdropFilter: "blur(6px)" }}>
@@ -227,21 +226,12 @@ function Hero() {
                 ))}
               </div>
 
-              {/* Top sticky notes */}
-              <div style={{ position: "absolute", top: 16, right: 80, background: "#fffde7", borderRadius: 6, padding: "7px 10px", transform: "rotate(-2deg)", boxShadow: "2px 3px 10px rgba(0,0,0,0.12)", fontSize: "0.64rem", fontFamily: sans, fontWeight: 600, color: "#5c4012" }}>
-                2023 CSAT<br />Unpredictable
+              {/* Sticky note inside image */}
+              <div style={{ position: "absolute", bottom: 14, right: 14, background: "#FFFAE8", border: "1.5px solid #F6D966", borderRadius: 8, padding: "10px 13px", transform: "rotate(1.5deg)", boxShadow: "3px 5px 16px rgba(0,0,0,0.2)", maxWidth: 132, zIndex: 10 }}>
+                <p style={{ fontFamily: sans, fontSize: "0.7rem", fontWeight: 600, color: "#5C430E", lineHeight: 1.6, margin: 0 }}>
+                  The Paper is Uncertain.<br />Your Mindset Decides <span style={{ borderBottom: "2px solid #e8720c" }}>Everything.</span>
+                </p>
               </div>
-              <div style={{ position: "absolute", top: 16, right: 6, background: "#fff3e0", borderRadius: 6, padding: "7px 10px", transform: "rotate(1.5deg)", boxShadow: "2px 3px 10px rgba(0,0,0,0.12)", fontSize: "0.64rem", fontFamily: sans, fontWeight: 600, color: "#5c4012" }}>
-                2026 GS<br />Unpredictable
-              </div>
-            </div>
-
-            {/* Sticky note */}
-            <div style={{ position: "absolute", top: -14, right: -14, background: "#FFFAE8", border: "1.5px solid #F6D966", borderRadius: 8, padding: "14px 16px", transform: "rotate(2.5deg)", boxShadow: "3px 5px 18px rgba(0,0,0,0.12)", maxWidth: 148, zIndex: 10 }}>
-              <div style={{ width: 28, height: 5, background: "#F6D966", borderRadius: 3, margin: "-20px auto 10px", opacity: 0.8 }} />
-              <p style={{ fontFamily: sans, fontSize: "0.76rem", fontWeight: 600, color: "#5C430E", lineHeight: 1.65, margin: 0 }}>
-                The Paper is Uncertain.<br />Your Mindset Decides <span style={{ borderBottom: "2px solid #e8720c" }}>Everything.</span>
-              </p>
             </div>
 
             {/* Stats row */}
@@ -254,6 +244,97 @@ function Hero() {
               ))}
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ═══════════════════════════════════════
+   EXAM SOURCES — Logo Wall Style
+═══════════════════════════════════════ */
+function ExamSources() {
+  const exams = [
+    { code: "UPSC\nCSE",   full: "Civil Services Examination",     years: "2011–2024", color: "#0a1628", accent: "#e8720c" },
+    { code: "UPSC\nCAPF",  full: "Central Armed Police Forces",    years: "2013–2024", color: "#1a3a5c", accent: "#60a5fa" },
+    { code: "UPSC\nCDS",   full: "Combined Defence Services",      years: "2014–2024", color: "#14532d", accent: "#4ade80" },
+    { code: "UPSC\nNDA",   full: "National Defence Academy",       years: "2015–2024", color: "#7c2d12", accent: "#fb923c" },
+    { code: "UPSC\nCSAT",  full: "Civil Services Aptitude Test",   years: "2011–2024", color: "#312e81", accent: "#a78bfa" },
+    { code: "UPSC\nEPFO",  full: "Employees Provident Fund Org",   years: "2016–2024", color: "#064e3b", accent: "#34d399" },
+    { code: "State\nPSC",  full: "State Public Service Commissions", years: "Multiple", color: "#4a1942", accent: "#f472b6" },
+    { code: "UPSC\nIFoS",  full: "Indian Forest Service",          years: "2017–2024", color: "#1c3829", accent: "#86efac" },
+  ];
+
+  return (
+    <section style={{ background: gray50, borderTop: `1px solid ${gray200}`, borderBottom: `1px solid ${gray200}`, padding: "28px 0" }}>
+      <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 24px" }}>
+
+        {/* Header */}
+        <div style={{ textAlign: "center", marginBottom: 20 }}>
+          <p style={{ fontFamily: sans, fontSize: "0.7rem", fontWeight: 600, color: gray500, textTransform: "uppercase", letterSpacing: "0.1em", margin: "0 0 4px" }}>
+            PYQs Sourced From Official Exams
+          </p>
+          <h3 style={{ fontFamily: head, fontWeight: 800, fontSize: "1.05rem", color: navy, margin: 0, letterSpacing: "-0.01em" }}>
+            Real Questions. Real Exams. <span style={{ color: orange }}>50,000+ PYQs</span>
+          </h3>
+        </div>
+
+        {/* Logo grid */}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(8, 1fr)", gap: 10 }}>
+          {exams.map((exam) => (
+            <div key={exam.code}
+              style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8, padding: "14px 8px", borderRadius: 12, background: white, border: `1px solid ${gray200}`, transition: "all 0.22s", cursor: "default" }}
+              onMouseEnter={e => {
+                const el = e.currentTarget as HTMLElement;
+                el.style.transform = "translateY(-3px)";
+                el.style.boxShadow = "0 8px 24px rgba(0,0,0,0.1)";
+                el.style.borderColor = gray200;
+              }}
+              onMouseLeave={e => {
+                const el = e.currentTarget as HTMLElement;
+                el.style.transform = "none";
+                el.style.boxShadow = "none";
+                el.style.borderColor = gray200;
+              }}
+            >
+              {/* Shield emblem */}
+              <div style={{ position: "relative", width: 52, height: 56 }}>
+                <svg viewBox="0 0 52 56" width="52" height="56" xmlns="http://www.w3.org/2000/svg">
+                  {/* Shield shape */}
+                  <path d="M26 2 L50 12 L50 30 Q50 46 26 54 Q2 46 2 30 L2 12 Z"
+                    fill={exam.color} stroke={exam.accent} strokeWidth="1.5" />
+                  {/* Inner shield line */}
+                  <path d="M26 6 L46 14.5 L46 29.5 Q46 43.5 26 50.5 Q6 43.5 6 29.5 L6 14.5 Z"
+                    fill="none" stroke={exam.accent} strokeWidth="0.6" strokeOpacity="0.4" />
+                  {/* Accent dot at top */}
+                  <circle cx="26" cy="10" r="2.5" fill={exam.accent} opacity="0.8" />
+                </svg>
+                {/* Code text over shield */}
+                <div style={{
+                  position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center",
+                  paddingTop: 4,
+                }}>
+                  <span style={{
+                    fontFamily: head, fontWeight: 800, fontSize: exam.code.includes("\n") ? "0.55rem" : "0.6rem",
+                    color: white, textAlign: "center", lineHeight: 1.2, whiteSpace: "pre-line", letterSpacing: "0.02em",
+                  }}>
+                    {exam.code}
+                  </span>
+                </div>
+              </div>
+
+              {/* Full name */}
+              <div style={{ textAlign: "center" }}>
+                <p style={{ fontFamily: head, fontWeight: 700, fontSize: "0.62rem", color: navy, margin: "0 0 2px", lineHeight: 1.3 }}>
+                  {exam.full.split(" ").slice(0, 3).join(" ")}
+                  {exam.full.split(" ").length > 3 && <><br />{exam.full.split(" ").slice(3).join(" ")}</>}
+                </p>
+                <span style={{ fontFamily: sans, fontSize: "0.56rem", color: gray500, background: gray100, borderRadius: 4, padding: "1px 6px", display: "inline-block" }}>
+                  {exam.years}
+                </span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -274,28 +355,28 @@ function Reality() {
   ];
 
   return (
-    <section style={{ background: gray50, padding: "52px 0", borderTop: `1px solid ${gray200}` }}>
+    <section style={{ background: gray50, padding: "44px 0", borderTop: `1px solid ${gray200}` }}>
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 24px" }}>
-        <div style={{ textAlign: "center", marginBottom: 30 }}>
+        <div style={{ textAlign: "center", marginBottom: 24 }}>
           <Pill>Self-Analysis First</Pill>
-          <h2 style={{ fontFamily: head, fontWeight: 800, fontSize: "clamp(1.5rem, 2.8vw, 2.1rem)", color: navy, letterSpacing: "-0.02em", margin: 0 }}>
+          <h2 style={{ fontFamily: head, fontWeight: 800, fontSize: "1.7rem", color: navy, letterSpacing: "-0.02em", margin: 0 }}>
             The <span style={{ color: orange }}>Reality</span> Every Aspirant Experiences
           </h2>
-          <p style={{ fontFamily: sans, fontSize: "0.84rem", color: gray500, marginTop: 10, maxWidth: 520, margin: "10px auto 0" }}>
+          <p style={{ fontFamily: sans, fontSize: "0.82rem", color: gray500, marginTop: 8, marginBottom: 0 }}>
             Before choosing any platform, understand where you truly stand in your preparation.
           </p>
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 12 }}>
           {items.map((item, i) => (
-            <div key={i} style={{ background: white, border: `1px solid ${gray200}`, borderRadius: 12, padding: "20px 16px", textAlign: "center", transition: "all 0.22s" }}
+            <div key={i} style={{ background: white, border: `1px solid ${gray200}`, borderRadius: 12, padding: "18px 14px", textAlign: "center", transition: "all 0.22s", display: "flex", flexDirection: "column", alignItems: "center" }}
               onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = orange; (e.currentTarget as HTMLElement).style.boxShadow = "0 6px 20px rgba(232,114,12,0.1)"; (e.currentTarget as HTMLElement).style.transform = "translateY(-3px)"; }}
               onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = gray200; (e.currentTarget as HTMLElement).style.boxShadow = "none"; (e.currentTarget as HTMLElement).style.transform = "none"; }}>
-              <div style={{ width: 42, height: 42, borderRadius: 10, margin: "0 auto 12px", background: "#fff7ed", border: "1px solid #fed7aa", display: "flex", alignItems: "center", justifyContent: "center", color: orange }}>
+              <div style={{ width: 38, height: 38, borderRadius: 9, marginBottom: 10, background: "#fff7ed", border: "1px solid #fed7aa", display: "flex", alignItems: "center", justifyContent: "center", color: orange, flexShrink: 0 }}>
                 {item.icon}
               </div>
-              <p style={{ fontFamily: head, fontWeight: 700, fontSize: "0.8rem", color: navy, margin: "0 0 5px", lineHeight: 1.35 }}>{item.title}</p>
-              <p style={{ fontFamily: sans, fontSize: "0.7rem", color: gray500, lineHeight: 1.55, margin: 0 }}>{item.desc}</p>
+              <p style={{ fontFamily: head, fontWeight: 700, fontSize: "0.78rem", color: navy, margin: "0 0 5px", lineHeight: 1.35 }}>{item.title}</p>
+              <p style={{ fontFamily: sans, fontSize: "0.68rem", color: gray500, lineHeight: 1.5, margin: 0 }}>{item.desc}</p>
             </div>
           ))}
         </div>
@@ -322,9 +403,8 @@ function Quote() {
           {/* Center text */}
           <div style={{ padding: "48px 0", display: "flex", flexDirection: "column", justifyContent: "center" }}>
             <div style={{ fontFamily: head, fontSize: "3.5rem", color: orange, lineHeight: 1, marginBottom: 10, opacity: 0.6 }}>&ldquo;</div>
-            <p style={{ fontFamily: head, fontWeight: 700, fontSize: "clamp(1.2rem, 2.2vw, 1.65rem)", color: "#EDE4D6", lineHeight: 1.5, margin: "0 0 14px", letterSpacing: "-0.01em" }}>
-              Age increases. Attempts increase.<br />
-              Pressure increases.{" "}
+            <p style={{ fontFamily: head, fontWeight: 700, fontSize: "1.3rem", color: "#EDE4D6", lineHeight: 1.55, margin: "0 0 12px", letterSpacing: "-0.01em" }}>
+              Age increases. Attempts increase. Pressure increases.{" "}
               <span style={{ color: orange }}>Uncertainty remains the same.</span>
             </p>
             <p style={{ fontFamily: sans, fontSize: "0.84rem", color: "#8d9aaa", marginBottom: 8 }}>
@@ -369,7 +449,7 @@ function PleaseRead() {
   ];
 
   return (
-    <section id="read" style={{ background: "#fff7ed", padding: "56px 0", borderTop: "1px solid #fed7aa", borderBottom: "1px solid #fed7aa" }}>
+    <section id="read" style={{ background: "#fff7ed", padding: "44px 0", borderTop: "1px solid #fed7aa", borderBottom: "1px solid #fed7aa" }}>
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 24px" }}>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 260px 300px", gap: 40, alignItems: "start" }}>
 
@@ -448,28 +528,29 @@ function Features() {
   ];
 
   return (
-    <section id="features" style={{ background: white, padding: "56px 0", borderTop: `1px solid ${gray200}` }}>
+    <section id="features" style={{ background: white, padding: "44px 0", borderTop: `1px solid ${gray200}` }}>
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 24px" }}>
-        <div style={{ textAlign: "center", marginBottom: 34 }}>
+        <div style={{ textAlign: "center", marginBottom: 24 }}>
           <Pill>What You Will Find Here</Pill>
-          <h2 style={{ fontFamily: head, fontWeight: 800, fontSize: "clamp(1.5rem, 2.8vw, 2.1rem)", color: navy, letterSpacing: "-0.02em", margin: 0 }}>
+          <h2 style={{ fontFamily: head, fontWeight: 800, fontSize: "1.7rem", color: navy, letterSpacing: "-0.02em", margin: 0 }}>
             What You Will <span style={{ color: orange }}>Find Here</span>
           </h2>
-          <p style={{ fontFamily: sans, fontSize: "0.84rem", color: gray500, marginTop: 10, maxWidth: 480, margin: "10px auto 0" }}>
+          <p style={{ fontFamily: sans, fontSize: "0.82rem", color: gray500, marginTop: 8, marginBottom: 0 }}>
             PYQ Analysis is the main game. Everything else is built around it.
           </p>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 14 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 14, alignItems: "stretch" }}>
           {features.map((f, i) => (
             <div key={f.title} style={{
-              background: i === 0 ? navy : (i % 2 === 1 ? gray50 : white),
+              background: i === 0 ? navy : white,
               border: `1px solid ${i === 0 ? navy : gray200}`,
-              borderRadius: 12, padding: "22px 16px", textAlign: "center",
+              borderRadius: 12, padding: "18px 14px", textAlign: "center",
               transition: "all 0.22s",
               position: "relative",
+              display: "flex", flexDirection: "column", alignItems: "center",
             }}
-            onMouseEnter={e => { if (i !== 0) { (e.currentTarget as HTMLElement).style.borderColor = orange; (e.currentTarget as HTMLElement).style.boxShadow = "0 6px 20px rgba(232,114,12,0.1)"; (e.currentTarget as HTMLElement).style.transform = "translateY(-3px)"; } }}
+            onMouseEnter={e => { if (i !== 0) { (e.currentTarget as HTMLElement).style.borderColor = orange; (e.currentTarget as HTMLElement).style.boxShadow = "0 6px 20px rgba(232,114,12,0.1)"; (e.currentTarget as HTMLElement).style.transform = "translateY(-2px)"; } }}
             onMouseLeave={e => { if (i !== 0) { (e.currentTarget as HTMLElement).style.borderColor = gray200; (e.currentTarget as HTMLElement).style.boxShadow = "none"; (e.currentTarget as HTMLElement).style.transform = "none"; } }}>
               {/* "Must" badge on PYQ card */}
               {i === 0 && (
@@ -477,11 +558,11 @@ function Features() {
                   Must Explore
                 </div>
               )}
-              <div style={{ width: 44, height: 44, borderRadius: 10, margin: "0 auto 12px", background: i === 0 ? "rgba(232,114,12,0.15)" : "#fff7ed", border: `1px solid ${i === 0 ? "rgba(232,114,12,0.3)" : "#fed7aa"}`, display: "flex", alignItems: "center", justifyContent: "center", color: orange }}>
+              <div style={{ width: 38, height: 38, borderRadius: 9, marginBottom: 10, background: i === 0 ? "rgba(232,114,12,0.15)" : "#fff7ed", border: `1px solid ${i === 0 ? "rgba(232,114,12,0.3)" : "#fed7aa"}`, display: "flex", alignItems: "center", justifyContent: "center", color: orange, flexShrink: 0 }}>
                 {f.icon}
               </div>
-              <h3 style={{ fontFamily: head, fontWeight: 700, fontSize: "0.82rem", color: i === 0 ? white : navy, margin: "0 0 6px", lineHeight: 1.3 }}>{f.title}</h3>
-              <p style={{ fontFamily: sans, fontSize: "0.7rem", color: i === 0 ? "#c8d4e8" : gray500, lineHeight: 1.6, margin: 0 }}>{f.desc}</p>
+              <h3 style={{ fontFamily: head, fontWeight: 700, fontSize: "0.78rem", color: i === 0 ? white : navy, margin: "0 0 5px", lineHeight: 1.3 }}>{f.title}</h3>
+              <p style={{ fontFamily: sans, fontSize: "0.68rem", color: i === 0 ? "#c8d4e8" : gray500, lineHeight: 1.55, margin: 0 }}>{f.desc}</p>
             </div>
           ))}
         </div>
@@ -503,20 +584,20 @@ function WhyDifferent() {
   ];
 
   return (
-    <section id="why" style={{ background: gray50, padding: "56px 0", borderTop: `1px solid ${gray200}` }}>
+    <section id="why" style={{ background: gray50, padding: "44px 0", borderTop: `1px solid ${gray200}` }}>
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 24px" }}>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 280px 300px", gap: 40, alignItems: "center" }}>
 
           {/* Left */}
           <div>
             <Pill>Why This Platform is Different?</Pill>
-            <h2 style={{ fontFamily: head, fontWeight: 800, fontSize: "clamp(1.4rem, 2.5vw, 2rem)", color: navy, letterSpacing: "-0.02em", margin: "0 0 4px", lineHeight: 1.2 }}>
+            <h2 style={{ fontFamily: head, fontWeight: 800, fontSize: "1.45rem", color: navy, letterSpacing: "-0.02em", margin: "0 0 2px", lineHeight: 1.2 }}>
               Prelims is a 2-Hour
             </h2>
-            <h2 style={{ fontFamily: head, fontWeight: 800, fontSize: "clamp(1.4rem, 2.5vw, 2rem)", color: orange, letterSpacing: "-0.01em", margin: "0 0 6px", lineHeight: 1.2 }}>
+            <h2 style={{ fontFamily: head, fontWeight: 800, fontSize: "1.45rem", color: orange, letterSpacing: "-0.01em", margin: "0 0 6px", lineHeight: 1.2 }}>
               Decision Making Game.
             </h2>
-            <p style={{ fontFamily: sans, fontSize: "0.82rem", color: gray500, marginBottom: 20 }}>
+            <p style={{ fontFamily: sans, fontSize: "0.81rem", color: gray500, marginBottom: 16 }}>
               One elimination. One panic. One balanced decision.{" "}
               <strong style={{ color: navy }}>Everything changes.</strong>
             </p>
@@ -549,7 +630,7 @@ function WhyDifferent() {
             </p>
             <div style={{ height: 1, background: "rgba(255,255,255,0.08)", marginBottom: 16 }} />
             <div style={{ fontFamily: sans, fontSize: "0.6rem", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: gray500 }}>
-              UPSC DNA Philosophy
+              PYQOnly Philosophy
             </div>
           </div>
         </div>
@@ -575,9 +656,9 @@ function FinalCTA() {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr" }}>
 
         {/* Left — image + tagline */}
-        <div style={{ position: "relative", minHeight: 320 }}>
-          <Image src="/aspirant-mountain.png" alt="UPSC aspirant" width={600} height={320}
-            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", filter: "brightness(0.55)" }} />
+        <div style={{ position: "relative", height: 340 }}>
+          <Image src="/aspirant-mountain.png" alt="UPSC aspirant" width={600} height={340}
+            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", filter: "brightness(0.5)" }} />
           <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "32px 36px" }}>
             <h2 style={{ fontFamily: head, fontWeight: 800, fontSize: "clamp(1.4rem, 2.5vw, 1.9rem)", color: white, lineHeight: 1.3, letterSpacing: "-0.02em", margin: "0 0 6px" }}>
               If this resonates with your journey,
@@ -589,26 +670,26 @@ function FinalCTA() {
         </div>
 
         {/* Right — CTA card */}
-        <div style={{ padding: "40px 44px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-          <p style={{ fontFamily: sans, fontSize: "0.84rem", color: "#8d9aaa", lineHeight: 1.75, marginBottom: 24 }}>
-            Ready to build your UPSC Prelims Mindset?<br />
+        <div style={{ padding: "36px 40px", display: "flex", flexDirection: "column", justifyContent: "center", background: "#0d1e36", height: 340 }}>
+          <p style={{ fontFamily: sans, fontSize: "0.78rem", color: "#8d9aaa", lineHeight: 1.7, marginBottom: 20 }}>
+            Ready to build your UPSC Prelims DNA?<br />
             Explore. Understand. Decide. Then Practice Sincerely.
           </p>
 
-          <a href="/signup" style={{ display: "inline-flex", alignItems: "center", gap: 9, padding: "12px 28px", background: orange, color: white, fontFamily: sans, fontWeight: 700, fontSize: "0.88rem", borderRadius: 9, textDecoration: "none", boxShadow: "0 6px 22px rgba(232,114,12,0.42)", transition: "all 0.22s", alignSelf: "flex-start", marginBottom: 32 }}
-            onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "#f97316"; (e.currentTarget as HTMLElement).style.transform = "translateY(-2px)"; }}
-            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = orange; (e.currentTarget as HTMLElement).style.transform = "none"; }}>
+          <a href="/signup" style={{ display: "inline-flex", alignItems: "center", gap: 9, padding: "11px 24px", background: orange, color: white, fontFamily: sans, fontWeight: 700, fontSize: "0.85rem", borderRadius: 8, textDecoration: "none", boxShadow: "0 6px 22px rgba(232,114,12,0.42)", transition: "all 0.22s", alignSelf: "flex-start", marginBottom: 24 }}
+            onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "#f97316"; }}
+            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = orange; }}>
             Start Exploring Now <ArrowRight size={14} />
           </a>
 
           {/* Step icons */}
-          <div style={{ display: "flex", gap: 20, flexWrap: "wrap" }}>
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
             {steps.map(s => (
-              <div key={s.label} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 7, flex: "1 1 auto" }}>
-                <div style={{ width: 38, height: 38, borderRadius: 9, background: "rgba(232,114,12,0.12)", border: "1px solid rgba(232,114,12,0.22)", display: "flex", alignItems: "center", justifyContent: "center", color: orange }}>
+              <div key={s.label} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, flex: "1 1 auto" }}>
+                <div style={{ width: 34, height: 34, borderRadius: 8, background: "rgba(232,114,12,0.12)", border: "1px solid rgba(232,114,12,0.22)", display: "flex", alignItems: "center", justifyContent: "center", color: orange }}>
                   {s.icon}
                 </div>
-                <span style={{ fontFamily: sans, fontSize: "0.62rem", fontWeight: 500, color: "#8d9aaa", textAlign: "center", letterSpacing: "0.03em", lineHeight: 1.4 }}>{s.label}</span>
+                <span style={{ fontFamily: sans, fontSize: "0.58rem", fontWeight: 500, color: "#8d9aaa", textAlign: "center", lineHeight: 1.35 }}>{s.label}</span>
               </div>
             ))}
           </div>
@@ -617,7 +698,7 @@ function FinalCTA() {
 
       <div style={{ borderTop: "1px solid rgba(255,255,255,0.05)", padding: "14px 24px", textAlign: "center" }}>
         <p style={{ fontFamily: sans, fontSize: "0.78rem", color: "#3E3328", margin: 0 }}>
-          UPSC DNA is not about luck. It is about{" "}
+          PYQOnly is not about luck. It is about{" "}
           <span style={{ color: orange }}>mindset + strategy + decision.</span> ✦
         </p>
       </div>
@@ -642,7 +723,7 @@ function Footer() {
                 <Brain size={14} color="#fff" strokeWidth={2.5} />
               </div>
               <span style={{ fontFamily: head, fontWeight: 700, fontSize: "0.95rem", color: white }}>
-                UPSC <span style={{ color: orange }}>MINDSET</span>
+                PYQ<span style={{ color: orange }}>Only</span>
               </span>
             </div>
             <p style={{ fontFamily: sans, fontSize: "0.78rem", color: gray500, lineHeight: 1.75, maxWidth: 260, margin: 0 }}>
@@ -664,7 +745,7 @@ function Footer() {
 
         <div style={{ borderTop: "1px solid rgba(255,255,255,0.05)", paddingTop: 20, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
           <p style={{ fontFamily: sans, fontSize: "0.74rem", color: "#3a4555", margin: 0 }}>
-            © 2026 UPSC Mindset. All rights reserved.
+            © 2026 PYQOnly. All rights reserved.
           </p>
           <p style={{ fontFamily: sans, fontSize: "0.74rem", color: "#2a3344", margin: 0 }}>
             UPSC cannot always be predicted. But uncertainty can be trained for.
@@ -684,6 +765,7 @@ export default function HomePage() {
       <Navbar />
       <main>
         <Hero />
+        <ExamSources />
         <Reality />
         <Quote />
         <PleaseRead />

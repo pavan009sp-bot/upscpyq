@@ -7,7 +7,7 @@ import { auth } from "@/lib/firebase";
 import { useRouter } from "next/navigation";
 import { Brain, ShieldCheck, CheckCircle, Loader2, AlertCircle, Eye, EyeOff } from "lucide-react";
 
-const DEFAULT_EMAIL = "admin@upscdna.in";
+const DEFAULT_EMAIL = "admin@pyqonly.in";
 const DEFAULT_PASSWORD = "UPSCdna@2024!";
 
 export default function AdminSetupPage() {
@@ -56,7 +56,7 @@ export default function AdminSetupPage() {
             <Brain size={28} color="#fff" strokeWidth={2.5} />
           </div>
           <h1 className="text-2xl font-bold" style={{ fontFamily: "Outfit", color: "var(--white)" }}>
-            UPSC <span style={{ color: "var(--saffron-500)" }}>DNA</span>
+            PYQ<span style={{ color: "var(--saffron-500)" }}>Only</span>
           </h1>
           <div className="flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full text-xs font-semibold"
             style={{ background: "rgba(239,68,68,0.1)", color: "#fca5a5", border: "1px solid rgba(239,68,68,0.2)" }}>

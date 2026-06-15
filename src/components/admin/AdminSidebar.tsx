@@ -53,7 +53,7 @@ export default function AdminSidebar() {
             className="text-sm font-bold leading-tight"
             style={{ fontFamily: "Outfit", color: "#ffffff" }}
           >
-            UPSC <span style={{ color: "var(--saffron-400)" }}>DNA</span>
+            PYQ<span style={{ color: "var(--saffron-400)" }}>Only</span>
           </p>
           <div className="flex items-center gap-1 mt-0.5">
             <ShieldCheck size={9} style={{ color: "rgba(255,255,255,0.45)" }} />

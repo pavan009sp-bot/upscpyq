@@ -1,371 +1,259 @@
 "use client";
 
 import React, { useState } from "react";
-import {
-  Brain,
-  Mail,
-  Lock,
-  Eye,
-  EyeOff,
-  ArrowRight,
-  User,
-  BookOpen,
-  Hash,
-} from "lucide-react";
-import Input from "@/components/ui/Input";
-import Button from "@/components/ui/Button";
+import { Brain, Mail, Lock, Eye, EyeOff, ArrowRight, User, BookOpen, Hash, CheckCircle } from "lucide-react";
 
-const examOptions = [
-  "UPSC CSE",
-  "CAPF",
-  "CDS",
-  "NDA",
-  "ESE",
-  "EPFO",
-  "IFoS",
-  "CMS",
-  "Geo Scientist",
-  "State PSC",
-];
+const navy   = "#0a1628";
+const orange = "#e8720c";
+const white  = "#ffffff";
+const gray50 = "#f8fafc";
+const gray100 = "#f1f5f9";
+const gray200 = "#e2e8f0";
+const gray400 = "#94a3b8";
+const gray500 = "#64748b";
+const gray700 = "#334155";
 
-const optionalSubjects = [
-  "Anthropology",
-  "Geography",
-  "History",
-  "Political Science",
-  "Public Administration",
-  "Sociology",
-  "Philosophy",
-  "Psychology",
-  "Economics",
-  "Law",
-  "Literature",
-  "Mathematics",
-  "Medical Science",
-  "Other",
-];
+const head = "'Outfit', sans-serif";
+const sans = "'Inter', sans-serif";
+
+const GoogleIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24">
+    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4" />
+    <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
+    <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05" />
+    <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
+  </svg>
+);
+
+const examOptions = ["UPSC CSE","CAPF","CDS","NDA","ESE","EPFO","IFoS","CMS","Geo Scientist","State PSC"];
+const optionalSubjects = ["Anthropology","Geography","History","Political Science","Public Administration","Sociology","Philosophy","Psychology","Economics","Law","Literature","Mathematics","Medical Science","Other"];
+
+const inputStyle = (focused: boolean): React.CSSProperties => ({
+  width: "100%", padding: "9px 12px 9px 36px",
+  border: `1.5px solid ${focused ? orange : gray200}`,
+  borderRadius: 9, fontFamily: sans, fontSize: "0.83rem", color: navy,
+  background: gray50, outline: "none", boxSizing: "border-box", transition: "border-color 0.2s",
+});
+
+function Field({ label, id, children }: { label: string; id?: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <label htmlFor={id} style={{ fontFamily: sans, fontSize: "0.78rem", fontWeight: 600, color: gray700, display: "block", marginBottom: 5 }}>{label}</label>
+      {children}
+    </div>
+  );
+}
 
 export default function SignupPage() {
   const [showPassword, setShowPassword] = useState(false);
+  const [focused, setFocused] = useState<Record<string, boolean>>({});
   const [form, setForm] = useState({
-    name: "",
-    email: "",
-    password: "",
-    confirmPassword: "",
-    exam: "",
-    attempt: "",
-    optionalSubject: "",
-    terms: false,
+    name: "", email: "", password: "", confirmPassword: "",
+    exam: "", attempt: "", optionalSubject: "", terms: false,
   });
 
-  const update = (key: string, value: string | boolean) =>
-    setForm((prev) => ({ ...prev, [key]: value }));
+  const update = (key: string, value: string | boolean) => setForm(prev => ({ ...prev, [key]: value }));
+  const fo = (k: string) => () => setFocused(p => ({ ...p, [k]: true }));
+  const bl = (k: string) => () => setFocused(p => ({ ...p, [k]: false }));
+
+  const perks = [
+    "50,000+ real UPSC PYQs with deep analysis",
+    "Year-wise & topic-wise question patterns",
+    "Full-length Prelims test series",
+    "Decision-making & elimination training",
+  ];
 
   return (
-    <div className="min-h-screen flex">
-      {/* Left Panel — Brand */}
-      <div
-        className="hidden lg:flex lg:w-[45%] relative flex-col justify-center px-16 xl:px-24 overflow-hidden"
-        style={{ background: "var(--navy-950)" }}
-      >
-        <div className="absolute inset-0 dot-pattern opacity-20" />
-        <div
-          className="ambient-blob"
-          style={{
-            width: 400,
-            height: 400,
-            top: "10%",
-            right: "-10%",
-            background: "radial-gradient(circle, rgba(99,102,241,0.1) 0%, transparent 70%)",
-          }}
-        />
-        <div
-          className="ambient-blob"
-          style={{
-            width: 350,
-            height: 350,
-            bottom: "10%",
-            left: "-5%",
-            background: "radial-gradient(circle, rgba(255,153,51,0.08) 0%, transparent 70%)",
-          }}
-        />
+    <div style={{ minHeight: "100vh", display: "flex", fontFamily: sans }}>
 
-        <div className="relative z-10">
-          <a href="/" className="flex items-center gap-2.5 mb-12">
-            <div
-              className="flex items-center justify-center w-10 h-10 rounded-lg"
-              style={{
-                background: "linear-gradient(135deg, #FF9933 0%, #ff6b00 100%)",
-                boxShadow: "0 0 25px rgba(255, 153, 51, 0.3)",
-              }}
-            >
-              <Brain size={22} color="#fff" strokeWidth={2.5} />
+      {/* ── LEFT PANEL — Navy brand side ── */}
+      <div style={{
+        width: "40%", background: navy, display: "flex", flexDirection: "column",
+        justifyContent: "center", padding: "48px 48px", position: "relative", overflow: "hidden",
+      }}>
+        <div style={{ position: "absolute", top: "-60px", right: "-60px", width: 360, height: 360, borderRadius: "50%", background: "radial-gradient(circle, rgba(232,114,12,0.12) 0%, transparent 70%)", pointerEvents: "none" }} />
+        <div style={{ position: "absolute", bottom: "-80px", left: "-60px", width: 320, height: 320, borderRadius: "50%", background: "radial-gradient(circle, rgba(30,80,140,0.4) 0%, transparent 70%)", pointerEvents: "none" }} />
+
+        <div style={{ position: "relative", zIndex: 1 }}>
+          <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 10, textDecoration: "none", marginBottom: 48 }}>
+            <div style={{ width: 38, height: 38, borderRadius: 9, background: `linear-gradient(135deg, #f97316, ${orange})`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Brain size={18} color="#fff" strokeWidth={2.5} />
             </div>
-            <span
-              className="text-xl font-bold tracking-tight"
-              style={{ fontFamily: "Outfit, sans-serif", color: "var(--white)" }}
-            >
-              UPSC <span style={{ color: "var(--saffron-500)" }}>DNA</span>
-            </span>
+            <div>
+              <div style={{ fontFamily: head, fontWeight: 700, fontSize: "1rem", color: white, letterSpacing: "-0.01em" }}>
+                PYQ<span style={{ color: orange }}>Only</span>
+              </div>
+              <div style={{ fontFamily: sans, fontSize: "0.55rem", color: gray400, letterSpacing: "0.05em", textTransform: "uppercase" }}>
+                Master PYQs. Clear Prelims.
+              </div>
+            </div>
           </a>
 
-          <h1
-            className="text-4xl xl:text-5xl font-bold leading-tight mb-6"
-            style={{ fontFamily: "Outfit, sans-serif", color: "var(--white)" }}
-          >
+          <h1 style={{ fontFamily: head, fontWeight: 800, fontSize: "2rem", color: white, lineHeight: 1.2, letterSpacing: "-0.02em", margin: "0 0 4px" }}>
             Your preparation
-            <br />
-            starts{" "}
-            <span className="gradient-text">now.</span>
           </h1>
-          <p className="text-base leading-relaxed max-w-md mb-10" style={{ color: "var(--gray-300)" }}>
-            Join an ecosystem built for the real nature of competitive examinations. No predictions — just preparation.
+          <h1 style={{ fontFamily: head, fontWeight: 800, fontSize: "2rem", color: orange, lineHeight: 1.2, letterSpacing: "-0.01em", margin: "0 0 14px" }}>
+            starts now.
+          </h1>
+          <p style={{ fontFamily: sans, fontSize: "0.84rem", color: gray400, lineHeight: 1.7, margin: "0 0 28px", maxWidth: 320 }}>
+            Join an ecosystem built for the real nature of UPSC. No predictions — just smart, structured preparation.
           </p>
 
-          {/* Features list */}
-          <div className="flex flex-col gap-4">
-            {[
-              "50,000+ deeply categorized PYQs",
-              "Adaptive test engine with uncertainty simulation",
-              "AI-powered personalized recommendations",
-              "Performance analytics with panic zone detection",
-            ].map((item) => (
-              <div key={item} className="flex items-start gap-3">
-                <div
-                  className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
-                  style={{
-                    background: "rgba(255, 153, 51, 0.2)",
-                    border: "1px solid rgba(255, 153, 51, 0.3)",
-                  }}
-                >
-                  <div
-                    className="w-1.5 h-1.5 rounded-full"
-                    style={{ background: "var(--saffron-500)" }}
-                  />
+          <div style={{ display: "flex", flexDirection: "column", gap: 11 }}>
+            {perks.map(p => (
+              <div key={p} style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
+                <div style={{ width: 18, height: 18, borderRadius: "50%", background: "rgba(232,114,12,0.15)", border: "1px solid rgba(232,114,12,0.3)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, marginTop: 1 }}>
+                  <CheckCircle size={10} color={orange} />
                 </div>
-                <span className="text-sm" style={{ color: "var(--gray-300)" }}>
-                  {item}
-                </span>
+                <span style={{ fontFamily: sans, fontSize: "0.78rem", color: gray400, lineHeight: 1.55 }}>{p}</span>
               </div>
             ))}
+          </div>
+
+          {/* Quote */}
+          <div style={{ marginTop: 36, paddingTop: 24, borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+            <p style={{ fontFamily: head, fontWeight: 600, fontSize: "0.88rem", color: "rgba(255,255,255,0.6)", lineHeight: 1.6, margin: 0 }}>
+              &ldquo;PYQ Analysis is not just study — it&apos;s the main game.&rdquo;
+            </p>
+            <p style={{ fontFamily: sans, fontSize: "0.7rem", color: gray500, margin: "6px 0 0" }}>— PYQOnly Philosophy</p>
           </div>
         </div>
       </div>
 
-      {/* Right Panel — Form */}
-      <div
-        className="flex-1 flex items-center justify-center px-6 py-12 overflow-y-auto"
-        style={{ background: "var(--navy-900)" }}
-      >
-        <div className="w-full max-w-md">
+      {/* ── RIGHT PANEL — White form side ── */}
+      <div style={{ flex: 1, background: white, display: "flex", alignItems: "center", justifyContent: "center", padding: "36px 32px", overflowY: "auto" }}>
+        <div style={{ width: "100%", maxWidth: 440 }}>
+
           {/* Mobile logo */}
-          <a href="/" className="flex lg:hidden items-center gap-2 mb-8">
-            <div
-              className="flex items-center justify-center w-9 h-9 rounded-lg"
-              style={{ background: "linear-gradient(135deg, #FF9933, #ff6b00)" }}
-            >
-              <Brain size={20} color="#fff" strokeWidth={2.5} />
+          <a href="/" style={{ display: "inline-flex", alignItems: "center", gap: 8, textDecoration: "none", marginBottom: 28 }}>
+            <div style={{ width: 32, height: 32, borderRadius: 8, background: `linear-gradient(135deg, #f97316, ${orange})`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Brain size={15} color="#fff" strokeWidth={2.5} />
             </div>
-            <span
-              className="text-lg font-bold"
-              style={{ fontFamily: "Outfit, sans-serif", color: "var(--white)" }}
-            >
-              UPSC <span style={{ color: "var(--saffron-500)" }}>DNA</span>
+            <span style={{ fontFamily: head, fontWeight: 700, fontSize: "0.95rem", color: navy }}>
+              PYQ<span style={{ color: orange }}>Only</span>
             </span>
           </a>
 
-          <h2
-            className="text-2xl font-bold mb-2"
-            style={{ fontFamily: "Outfit, sans-serif", color: "var(--white)" }}
-          >
+          <h2 style={{ fontFamily: head, fontWeight: 800, fontSize: "1.5rem", color: navy, letterSpacing: "-0.02em", margin: "0 0 4px" }}>
             Create your account
           </h2>
-          <p className="text-sm mb-6" style={{ color: "var(--gray-500)" }}>
+          <p style={{ fontFamily: sans, fontSize: "0.82rem", color: gray500, margin: "0 0 20px" }}>
             Already have an account?{" "}
-            <a href="/login" className="font-semibold" style={{ color: "var(--saffron-400)" }}>
-              Log in
-            </a>
+            <a href="/login" style={{ color: orange, fontWeight: 600, textDecoration: "none" }}>Log in</a>
           </p>
 
-          {/* Google Signup */}
+          {/* Google button */}
           <button
-            className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl text-sm font-medium transition-all duration-300 mb-6"
-            style={{
-              background: "rgba(248, 250, 255, 0.06)",
-              border: "1px solid rgba(248, 250, 255, 0.15)",
-              color: "var(--white)",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.background = "rgba(248, 250, 255, 0.1)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = "rgba(248, 250, 255, 0.06)";
-            }}
+            style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 10, padding: "10px 16px", background: white, border: `1.5px solid ${gray200}`, borderRadius: 10, fontFamily: sans, fontWeight: 600, fontSize: "0.84rem", color: gray700, cursor: "pointer", transition: "all 0.2s", marginBottom: 18 }}
+            onMouseEnter={e => { e.currentTarget.style.borderColor = gray400; e.currentTarget.style.background = gray50; }}
+            onMouseLeave={e => { e.currentTarget.style.borderColor = gray200; e.currentTarget.style.background = white; }}
           >
-            <svg width="18" height="18" viewBox="0 0 24 24">
-              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4" />
-              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
-              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05" />
-              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
-            </svg>
-            Sign up with Google
+            <GoogleIcon /> Sign up with Google
           </button>
 
           {/* Divider */}
-          <div className="flex items-center gap-4 mb-6">
-            <div className="flex-1 h-px" style={{ background: "rgba(99,102,241,0.15)" }} />
-            <span className="text-xs uppercase tracking-wider" style={{ color: "var(--gray-500)" }}>or</span>
-            <div className="flex-1 h-px" style={{ background: "rgba(99,102,241,0.15)" }} />
+          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 18 }}>
+            <div style={{ flex: 1, height: 1, background: gray200 }} />
+            <span style={{ fontFamily: sans, fontSize: "0.7rem", color: gray400, textTransform: "uppercase", letterSpacing: "0.08em" }}>or</span>
+            <div style={{ flex: 1, height: 1, background: gray200 }} />
           </div>
 
-          {/* Form */}
-          <form className="flex flex-col gap-4" onSubmit={(e) => e.preventDefault()}>
-            <Input
-              label="Full Name"
-              type="text"
-              placeholder="Your full name"
-              icon={<User size={16} />}
-              value={form.name}
-              onChange={(e) => update("name", e.target.value)}
-              id="signup-name"
-            />
-            <Input
-              label="Email Address"
-              type="email"
-              placeholder="you@example.com"
-              icon={<Mail size={16} />}
-              value={form.email}
-              onChange={(e) => update("email", e.target.value)}
-              id="signup-email"
-            />
+          <form onSubmit={e => e.preventDefault()} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
 
-            <div className="grid grid-cols-2 gap-4">
-              <Input
-                label="Password"
-                type={showPassword ? "text" : "password"}
-                placeholder="Min 8 characters"
-                icon={<Lock size={16} />}
-                value={form.password}
-                onChange={(e) => update("password", e.target.value)}
-                id="signup-password"
-              />
-              <Input
-                label="Confirm Password"
-                type={showPassword ? "text" : "password"}
-                placeholder="Re-enter password"
-                icon={<Lock size={16} />}
-                value={form.confirmPassword}
-                onChange={(e) => update("confirmPassword", e.target.value)}
-                id="signup-confirm-password"
-              />
+            {/* Full Name */}
+            <Field label="Full Name" id="signup-name">
+              <div style={{ position: "relative" }}>
+                <User size={14} style={{ position: "absolute", left: 11, top: "50%", transform: "translateY(-50%)", color: gray400, pointerEvents: "none" }} />
+                <input id="signup-name" type="text" placeholder="Your full name" value={form.name} onChange={e => update("name", e.target.value)}
+                  style={inputStyle(focused["name"])} onFocus={fo("name")} onBlur={bl("name")} />
+              </div>
+            </Field>
+
+            {/* Email */}
+            <Field label="Email Address" id="signup-email">
+              <div style={{ position: "relative" }}>
+                <Mail size={14} style={{ position: "absolute", left: 11, top: "50%", transform: "translateY(-50%)", color: gray400, pointerEvents: "none" }} />
+                <input id="signup-email" type="email" placeholder="you@example.com" value={form.email} onChange={e => update("email", e.target.value)}
+                  style={inputStyle(focused["email"])} onFocus={fo("email")} onBlur={bl("email")} />
+              </div>
+            </Field>
+
+            {/* Password row */}
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+              <Field label="Password" id="signup-password">
+                <div style={{ position: "relative" }}>
+                  <Lock size={14} style={{ position: "absolute", left: 11, top: "50%", transform: "translateY(-50%)", color: gray400, pointerEvents: "none" }} />
+                  <input id="signup-password" type={showPassword ? "text" : "password"} placeholder="Min 8 chars" value={form.password} onChange={e => update("password", e.target.value)}
+                    style={inputStyle(focused["password"])} onFocus={fo("password")} onBlur={bl("password")} />
+                </div>
+              </Field>
+              <Field label="Confirm Password" id="signup-confirm">
+                <div style={{ position: "relative" }}>
+                  <Lock size={14} style={{ position: "absolute", left: 11, top: "50%", transform: "translateY(-50%)", color: gray400, pointerEvents: "none" }} />
+                  <input id="signup-confirm" type={showPassword ? "text" : "password"} placeholder="Re-enter" value={form.confirmPassword} onChange={e => update("confirmPassword", e.target.value)}
+                    style={inputStyle(focused["confirm"])} onFocus={fo("confirm")} onBlur={bl("confirm")} />
+                </div>
+              </Field>
             </div>
-
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="flex items-center gap-1 text-xs self-start -mt-1"
-              style={{ color: "var(--gray-500)" }}
-            >
-              {showPassword ? <EyeOff size={12} /> : <Eye size={12} />}
+            <button type="button" onClick={() => setShowPassword(!showPassword)} style={{ display: "flex", alignItems: "center", gap: 5, background: "none", border: "none", cursor: "pointer", color: gray400, fontFamily: sans, fontSize: "0.72rem", padding: 0, marginTop: -6 }}>
+              {showPassword ? <EyeOff size={11} /> : <Eye size={11} />}
               {showPassword ? "Hide" : "Show"} passwords
             </button>
 
             {/* Exam & Attempt */}
-            <div className="grid grid-cols-2 gap-4">
-              <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium" style={{ color: "var(--gray-300)" }}>
-                  Target Exam
-                </label>
-                <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "var(--gray-500)" }}>
-                    <BookOpen size={16} />
-                  </span>
-                  <select
-                    className="input-field pl-10 appearance-none cursor-pointer"
-                    value={form.exam}
-                    onChange={(e) => update("exam", e.target.value)}
-                    id="signup-exam"
-                  >
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+              <Field label="Target Exam" id="signup-exam">
+                <div style={{ position: "relative" }}>
+                  <BookOpen size={14} style={{ position: "absolute", left: 11, top: "50%", transform: "translateY(-50%)", color: gray400, pointerEvents: "none" }} />
+                  <select id="signup-exam" value={form.exam} onChange={e => update("exam", e.target.value)}
+                    style={{ ...inputStyle(false), paddingLeft: 36, appearance: "none", cursor: "pointer" }}>
                     <option value="">Select exam</option>
-                    {examOptions.map((ex) => (
-                      <option key={ex} value={ex}>{ex}</option>
-                    ))}
+                    {examOptions.map(ex => <option key={ex} value={ex}>{ex}</option>)}
                   </select>
                 </div>
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium" style={{ color: "var(--gray-300)" }}>
-                  Attempt Number
-                </label>
-                <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "var(--gray-500)" }}>
-                    <Hash size={16} />
-                  </span>
-                  <select
-                    className="input-field pl-10 appearance-none cursor-pointer"
-                    value={form.attempt}
-                    onChange={(e) => update("attempt", e.target.value)}
-                    id="signup-attempt"
-                  >
+              </Field>
+              <Field label="Attempt Number" id="signup-attempt">
+                <div style={{ position: "relative" }}>
+                  <Hash size={14} style={{ position: "absolute", left: 11, top: "50%", transform: "translateY(-50%)", color: gray400, pointerEvents: "none" }} />
+                  <select id="signup-attempt" value={form.attempt} onChange={e => update("attempt", e.target.value)}
+                    style={{ ...inputStyle(false), paddingLeft: 36, appearance: "none", cursor: "pointer" }}>
                     <option value="">Select</option>
-                    <option value="1">1st Attempt</option>
-                    <option value="2">2nd Attempt</option>
-                    <option value="3">3rd Attempt</option>
-                    <option value="4">4th Attempt</option>
-                    <option value="5">5th Attempt</option>
-                    <option value="6+">6+ Attempts</option>
+                    {["1st Attempt","2nd Attempt","3rd Attempt","4th Attempt","5th Attempt","6+ Attempts"].map(a => <option key={a} value={a}>{a}</option>)}
                   </select>
                 </div>
-              </div>
+              </Field>
             </div>
 
             {/* Optional Subject */}
-            <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-medium" style={{ color: "var(--gray-300)" }}>
-                Optional Subject <span className="text-xs font-normal" style={{ color: "var(--gray-500)" }}>(if applicable)</span>
-              </label>
-              <select
-                className="input-field appearance-none cursor-pointer"
-                value={form.optionalSubject}
-                onChange={(e) => update("optionalSubject", e.target.value)}
-                id="signup-optional-subject"
-              >
+            <Field label="Optional Subject (if applicable)" id="signup-optional">
+              <select id="signup-optional" value={form.optionalSubject} onChange={e => update("optionalSubject", e.target.value)}
+                style={{ ...inputStyle(false), paddingLeft: 12, appearance: "none", cursor: "pointer" }}>
                 <option value="">Select optional subject</option>
-                {optionalSubjects.map((sub) => (
-                  <option key={sub} value={sub}>{sub}</option>
-                ))}
+                {optionalSubjects.map(s => <option key={s} value={s}>{s}</option>)}
               </select>
-            </div>
+            </Field>
 
             {/* Terms */}
-            <label className="flex items-start gap-3 cursor-pointer mt-1">
-              <input
-                type="checkbox"
-                checked={form.terms}
-                onChange={(e) => update("terms", e.target.checked)}
-                className="mt-1 accent-orange-500"
-                id="signup-terms"
-              />
-              <span className="text-xs leading-relaxed" style={{ color: "var(--gray-500)" }}>
+            <label style={{ display: "flex", alignItems: "flex-start", gap: 10, cursor: "pointer" }}>
+              <input type="checkbox" id="signup-terms" checked={form.terms} onChange={e => update("terms", e.target.checked)}
+                style={{ marginTop: 2, accentColor: orange, flexShrink: 0 }} />
+              <span style={{ fontFamily: sans, fontSize: "0.75rem", color: gray500, lineHeight: 1.6 }}>
                 I agree to the{" "}
-                <a href="/terms" className="underline" style={{ color: "var(--saffron-400)" }}>
-                  Terms of Service
-                </a>{" "}
-                and{" "}
-                <a href="/privacy" className="underline" style={{ color: "var(--saffron-400)" }}>
-                  Privacy Policy
-                </a>
+                <a href="/terms" style={{ color: orange, textDecoration: "none", fontWeight: 600 }}>Terms of Service</a>
+                {" "}and{" "}
+                <a href="/privacy" style={{ color: orange, textDecoration: "none", fontWeight: 600 }}>Privacy Policy</a>
               </span>
             </label>
 
-            <Button
-              variant="primary"
+            {/* Submit */}
+            <button
               type="submit"
-              className="w-full justify-center py-3.5 mt-2"
+              style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "12px 24px", background: orange, color: white, fontFamily: sans, fontWeight: 700, fontSize: "0.9rem", borderRadius: 10, border: "none", cursor: "pointer", boxShadow: "0 4px 16px rgba(232,114,12,0.38)", transition: "all 0.22s", marginTop: 2 }}
+              onMouseEnter={e => { e.currentTarget.style.background = "#f97316"; e.currentTarget.style.transform = "translateY(-1px)"; }}
+              onMouseLeave={e => { e.currentTarget.style.background = orange; e.currentTarget.style.transform = "none"; }}
             >
-              Create Account
-              <ArrowRight size={16} />
-            </Button>
+              Create Account <ArrowRight size={16} />
+            </button>
           </form>
         </div>
       </div>

@@ -18,16 +18,16 @@
   --saffron-300: #fb923c;
   --saffron-200: #fed7aa;
 
-  /* ── Neutral Light (white-mode surfaces) ── */
-  --white:      #ffffff;
+  /* ── Neutral — remapped so var(--white) = navy text on light bg ── */
+  --white:      #0a1628;   /* was #fff — now dark navy so text is readable on light page bg */
   --off-white:  #f8fafc;
   --gray-50:    #f1f5f9;
   --gray-100:   #e2e8f0;
   --gray-200:   #cbd5e1;
-  --gray-300:   #94a3b8;
-  --gray-400:   #64748b;
-  --gray-500:   #475569;
-  --gray-600:   #334155;
+  --gray-300:   #334155;   /* was very light #94a3b8 — now readable dark slate */
+  --gray-400:   #475569;   /* was #64748b — kept, reasonable */
+  --gray-500:   #64748b;   /* was #475569 — slight shift */
+  --gray-600:   #94a3b8;   /* was #334155 */
   --gray-700:   #1e293b;
   --gray-800:   #0f172a;
 

@@ -2,23 +2,23 @@
 
 import React, { useState } from "react";
 import {
-  Zap,
-  Check,
-  X,
-  Shield,
-  Flame,
-  Brain,
-  Star,
-  ArrowRight,
-  BookOpen,
-  BarChart3,
-  Trophy,
-  MessageCircle,
-  Newspaper,
-  Image,
-  ChevronDown,
-  ChevronUp,
+  Zap, Check, X, Shield, Star, ArrowRight,
+  BookOpen, Trophy, ChevronDown, ChevronUp,
 } from "lucide-react";
+
+/* ── Design tokens (matching rest of site) ── */
+const navy   = "#0a1628";
+const orange = "#e8720c";
+const white  = "#ffffff";
+const gray50 = "#f8fafc";
+const gray100 = "#f1f5f9";
+const gray200 = "#e2e8f0";
+const gray400 = "#94a3b8";
+const gray500 = "#64748b";
+const gray600 = "#475569";
+const gray700 = "#334155";
+const head   = "'Outfit', sans-serif";
+const sans   = "'Inter', sans-serif";
 
 const PLANS = [
   {
@@ -27,9 +27,9 @@ const PLANS = [
     price: "₹0",
     period: "forever",
     description: "Get started with core features",
-    color: "rgba(99,102,241,0.15)",
-    borderColor: "rgba(99,102,241,0.2)",
-    accentColor: "#a5b4fc",
+    bg: white,
+    border: gray200,
+    accentColor: gray500,
     features: [
       { text: "500 PYQs across all exams", included: true },
       { text: "3 tests per month", included: true },
@@ -56,9 +56,9 @@ const PLANS = [
     period: "per month",
     annualPrice: "₹299",
     description: "Everything you need to crack UPSC",
-    color: "linear-gradient(135deg, rgba(255,153,51,0.12), rgba(99,102,241,0.08))",
-    borderColor: "rgba(255,153,51,0.35)",
-    accentColor: "var(--saffron-400)",
+    bg: navy,
+    border: orange,
+    accentColor: orange,
     popular: true,
     features: [
       { text: "50,000+ PYQs across all exams", included: true },
@@ -86,9 +86,9 @@ const PLANS = [
     period: "per year",
     monthlyEquiv: "₹250/month",
     description: "Best value — save 37%",
-    color: "rgba(139,92,246,0.12)",
-    borderColor: "rgba(139,92,246,0.3)",
-    accentColor: "#c4b5fd",
+    bg: white,
+    border: gray200,
+    accentColor: "#7c3aed",
     features: [
       { text: "Everything in Pro", included: true },
       { text: "37% savings vs monthly", included: true },
@@ -102,46 +102,29 @@ const PLANS = [
 ];
 
 const FAQS = [
-  {
-    q: "Can I cancel anytime?",
-    a: "Yes. You can cancel your subscription anytime from the Settings page. Your access continues until the end of the billing period.",
-  },
-  {
-    q: "Will my progress be saved if I downgrade?",
-    a: "Yes. All your question history, bookmarks, and analytics data are saved permanently regardless of your plan.",
-  },
-  {
-    q: "What payment methods are accepted?",
-    a: "UPI, credit/debit cards, net banking, and Razorpay wallet are all supported.",
-  },
-  {
-    q: "Is there a student discount?",
-    a: "We offer a 20% discount for verified college students. Contact us with your student ID at support@upscdna.in.",
-  },
-  {
-    q: "How is Pro different from other platforms?",
-    a: "UPSC DNA focuses on uncertainty training — not just question banks. Our elimination logic, trap detection, and behavioral analytics are unique to this platform.",
-  },
+  { q: "Can I cancel anytime?", a: "Yes. You can cancel your subscription anytime from the Settings page. Your access continues until the end of the billing period." },
+  { q: "Will my progress be saved if I downgrade?", a: "Yes. All your question history, bookmarks, and analytics data are saved permanently regardless of your plan." },
+  { q: "What payment methods are accepted?", a: "UPI, credit/debit cards, net banking, and Razorpay wallet are all supported." },
+  { q: "Is there a student discount?", a: "We offer a 20% discount for verified college students. Contact us with your student ID at support@pyqonly.in." },
+  { q: "How is Pro different from other platforms?", a: "PYQOnly focuses on uncertainty training — not just question banks. Our elimination logic, trap detection, and behavioral analytics are unique to this platform." },
 ];
 
 function FAQItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <div
-      className="rounded-xl overflow-hidden"
-      style={{ border: "1px solid rgba(99,102,241,0.12)" }}
-    >
+    <div style={{ border: `1px solid ${gray200}`, borderRadius: 12, overflow: "hidden", background: white }}>
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center justify-between w-full px-5 py-4 text-left"
-        style={{ background: open ? "rgba(99,102,241,0.06)" : "transparent" }}
+        style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "16px 20px", textAlign: "left", background: open ? gray50 : white, border: "none", cursor: "pointer" }}
       >
-        <span className="text-sm font-medium" style={{ color: "var(--white)" }}>{q}</span>
-        {open ? <ChevronUp size={16} style={{ color: "var(--gray-500)" }} /> : <ChevronDown size={16} style={{ color: "var(--gray-500)" }} />}
+        <span style={{ fontFamily: sans, fontSize: "0.88rem", fontWeight: 600, color: navy }}>{q}</span>
+        {open
+          ? <ChevronUp size={16} style={{ color: gray500, flexShrink: 0 }} />
+          : <ChevronDown size={16} style={{ color: gray500, flexShrink: 0 }} />}
       </button>
       {open && (
-        <div className="px-5 pb-4">
-          <p className="text-sm leading-relaxed" style={{ color: "var(--gray-300)" }}>{a}</p>
+        <div style={{ padding: "0 20px 16px" }}>
+          <p style={{ fontFamily: sans, fontSize: "0.84rem", color: gray600, lineHeight: 1.7, margin: 0 }}>{a}</p>
         </div>
       )}
     </div>
@@ -152,168 +135,158 @@ export default function UpgradePage() {
   const [billing, setBilling] = useState<"monthly" | "annual">("monthly");
 
   return (
-    <div className="max-w-6xl mx-auto">
-      {/* Header */}
-      <div className="text-center mb-10">
-        <div
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold mb-4"
-          style={{ background: "rgba(255,153,51,0.12)", color: "var(--saffron-400)", border: "1px solid rgba(255,153,51,0.25)" }}
-        >
-          <Zap size={12} />
-          Upgrade Your Preparation
+    <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 24px 48px", fontFamily: sans }}>
+
+      {/* ── Header ── */}
+      <div style={{ textAlign: "center", marginBottom: 40 }}>
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "5px 14px", borderRadius: 999, background: "#fff7ed", border: "1px solid #fed7aa", marginBottom: 14 }}>
+          <Zap size={12} color={orange} />
+          <span style={{ fontFamily: sans, fontSize: "0.72rem", fontWeight: 600, color: orange }}>Upgrade Your Preparation</span>
         </div>
-        <h1
-          className="text-3xl md:text-4xl font-bold mb-3"
-          style={{ fontFamily: "Outfit", color: "var(--white)" }}
-        >
+        <h1 style={{ fontFamily: head, fontWeight: 800, fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)", color: navy, letterSpacing: "-0.02em", margin: "0 0 8px", lineHeight: 1.2 }}>
           Train for Uncertainty.<br />
-          <span style={{ color: "var(--saffron-400)" }}>Without Limits.</span>
+          <span style={{ color: orange }}>Without Limits.</span>
         </h1>
-        <p className="text-sm md:text-base max-w-xl mx-auto" style={{ color: "var(--gray-300)" }}>
+        <p style={{ fontFamily: sans, fontSize: "0.9rem", color: gray500, maxWidth: 520, margin: "0 auto 20px", lineHeight: 1.7 }}>
           Unlock 50,000+ PYQs, unlimited tests, deep behavioral analytics, and AI-powered recommendations designed for serious aspirants.
         </p>
 
         {/* Billing toggle */}
-        <div className="flex items-center justify-center gap-3 mt-6">
-          <span className="text-sm" style={{ color: billing === "monthly" ? "var(--white)" : "var(--gray-500)" }}>Monthly</span>
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 12, background: gray100, borderRadius: 999, padding: "5px 6px" }}>
           <button
-            onClick={() => setBilling(billing === "monthly" ? "annual" : "monthly")}
-            className="relative w-12 h-6 rounded-full transition-colors"
-            style={{ background: billing === "annual" ? "var(--saffron-500)" : "rgba(99,102,241,0.2)" }}
+            onClick={() => setBilling("monthly")}
+            style={{ padding: "6px 18px", borderRadius: 999, border: "none", cursor: "pointer", fontFamily: sans, fontWeight: 600, fontSize: "0.82rem", background: billing === "monthly" ? white : "transparent", color: billing === "monthly" ? navy : gray500, boxShadow: billing === "monthly" ? "0 1px 4px rgba(0,0,0,0.1)" : "none", transition: "all 0.2s" }}
+          >Monthly</button>
+          <button
+            onClick={() => setBilling("annual")}
+            style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 18px", borderRadius: 999, border: "none", cursor: "pointer", fontFamily: sans, fontWeight: 600, fontSize: "0.82rem", background: billing === "annual" ? white : "transparent", color: billing === "annual" ? navy : gray500, boxShadow: billing === "annual" ? "0 1px 4px rgba(0,0,0,0.1)" : "none", transition: "all 0.2s" }}
           >
-            <span
-              className="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white transition-transform"
-              style={{ transform: billing === "annual" ? "translateX(24px)" : "translateX(0)" }}
-            />
+            Annual
+            <span style={{ background: "#dcfce7", color: "#16a34a", fontSize: "0.65rem", fontWeight: 700, padding: "1px 7px", borderRadius: 999 }}>Save 37%</span>
           </button>
-          <span className="text-sm" style={{ color: billing === "annual" ? "var(--white)" : "var(--gray-500)" }}>
-            Annual{" "}
-            <span
-              className="text-xs font-bold px-1.5 py-0.5 rounded"
-              style={{ background: "rgba(16,185,129,0.15)", color: "#6ee7b7" }}
-            >
-              Save 37%
-            </span>
-          </span>
         </div>
       </div>
 
-      {/* Plans */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
-        {PLANS.map((plan) => (
-          <div
-            key={plan.id}
-            className="flex flex-col rounded-2xl p-6 relative"
-            style={{
-              background: plan.color,
-              border: `1px solid ${plan.borderColor}`,
-            }}
-          >
-            {plan.popular && (
-              <div
-                className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider"
-                style={{ background: "var(--saffron-500)", color: "#fff" }}
-              >
-                Most Popular
-              </div>
-            )}
+      {/* ── Plans Grid ── */}
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1.05fr 1fr", gap: 16, marginBottom: 48, alignItems: "start" }}>
+        {PLANS.map((plan) => {
+          const isDark = plan.id === "pro";
+          const textMain = isDark ? white : navy;
+          const textSub  = isDark ? "rgba(255,255,255,0.65)" : gray500;
+          const textFeat = isDark ? "rgba(255,255,255,0.85)" : gray700;
+          const checkColor = isDark ? "#6ee7b7" : "#16a34a";
+          const xColor    = isDark ? "rgba(255,255,255,0.2)" : gray200;
 
-            <div className="mb-5">
-              <h3 className="text-base font-bold mb-1" style={{ fontFamily: "Outfit", color: "var(--white)" }}>
-                {plan.name}
-              </h3>
-              <p className="text-xs mb-4" style={{ color: "var(--gray-500)" }}>{plan.description}</p>
-              <div className="flex items-baseline gap-1">
-                <span className="text-3xl font-black" style={{ fontFamily: "Outfit", color: plan.accentColor }}>
-                  {billing === "annual" && plan.id === "pro" ? plan.annualPrice : plan.price}
-                </span>
-                <span className="text-xs" style={{ color: "var(--gray-500)" }}>
-                  {billing === "annual" && plan.id === "pro" ? "/mo (billed annually)" : plan.period}
-                </span>
-              </div>
-              {plan.monthlyEquiv && billing === "monthly" && (
-                <p className="text-xs mt-1" style={{ color: "#6ee7b7" }}>Switch to annual: save ₹1,789/year</p>
-              )}
-            </div>
-
-            {/* CTA */}
-            <button
-              disabled={plan.ctaDisabled}
-              className={plan.ctaDisabled ? "px-4 py-2.5 rounded-xl text-sm font-medium mb-5 opacity-40 cursor-default" : "btn-primary mb-5"}
-              style={plan.ctaDisabled ? { background: "rgba(99,102,241,0.1)", color: "var(--gray-300)", border: "1px solid rgba(99,102,241,0.2)" } : {}}
+          return (
+            <div
+              key={plan.id}
+              style={{
+                background: plan.bg,
+                border: `1.5px solid ${plan.border}`,
+                borderRadius: 16,
+                padding: "24px 22px",
+                position: "relative",
+                boxShadow: isDark ? "0 12px 40px rgba(10,22,40,0.22)" : "0 2px 12px rgba(0,0,0,0.06)",
+              }}
             >
-              {plan.cta}
-              {!plan.ctaDisabled && <ArrowRight size={14} />}
-            </button>
+              {plan.popular && (
+                <div style={{ position: "absolute", top: -14, left: "50%", transform: "translateX(-50%)", background: orange, color: white, fontFamily: sans, fontWeight: 700, fontSize: "0.65rem", letterSpacing: "0.08em", textTransform: "uppercase", padding: "4px 14px", borderRadius: 999, whiteSpace: "nowrap" }}>
+                  Most Popular
+                </div>
+              )}
 
-            {/* Features */}
-            <div className="flex flex-col gap-2.5">
-              {plan.features.map((f, i) => (
-                <div key={i} className="flex items-start gap-2">
-                  {f.included
-                    ? <Check size={14} className="flex-shrink-0 mt-0.5" style={{ color: "#6ee7b7" }} />
-                    : <X size={14} className="flex-shrink-0 mt-0.5" style={{ color: "rgba(99,102,241,0.25)" }} />
-                  }
-                  <span
-                    className="text-xs leading-relaxed"
-                    style={{ color: f.included ? "var(--gray-300)" : "rgba(100,116,139,0.6)" }}
-                  >
-                    {f.text}
+              {/* Plan name & price */}
+              <div style={{ marginBottom: 18 }}>
+                <h3 style={{ fontFamily: head, fontWeight: 800, fontSize: "1.05rem", color: textMain, margin: "0 0 2px" }}>{plan.name}</h3>
+                <p style={{ fontFamily: sans, fontSize: "0.78rem", color: textSub, margin: "0 0 14px" }}>{plan.description}</p>
+                <div style={{ display: "flex", alignItems: "baseline", gap: 4 }}>
+                  <span style={{ fontFamily: head, fontWeight: 900, fontSize: "2rem", color: plan.accentColor, lineHeight: 1 }}>
+                    {billing === "annual" && plan.id === "pro" ? plan.annualPrice : plan.price}
+                  </span>
+                  <span style={{ fontFamily: sans, fontSize: "0.75rem", color: textSub }}>
+                    {billing === "annual" && plan.id === "pro" ? "/mo (billed annually)" : plan.period}
                   </span>
                 </div>
-              ))}
+                {plan.monthlyEquiv && billing === "monthly" && (
+                  <p style={{ fontFamily: sans, fontSize: "0.72rem", color: "#16a34a", margin: "4px 0 0" }}>Switch to annual: save ₹1,789/year</p>
+                )}
+              </div>
+
+              {/* CTA button */}
+              {plan.ctaDisabled ? (
+                <button disabled style={{ width: "100%", padding: "10px 0", background: gray100, border: `1px solid ${gray200}`, borderRadius: 9, fontFamily: sans, fontWeight: 600, fontSize: "0.84rem", color: gray400, cursor: "not-allowed", marginBottom: 18 }}>
+                  {plan.cta}
+                </button>
+              ) : (
+                <button
+                  style={{ width: "100%", padding: "11px 0", background: isDark ? orange : navy, border: "none", borderRadius: 9, fontFamily: sans, fontWeight: 700, fontSize: "0.84rem", color: white, cursor: "pointer", marginBottom: 18, display: "flex", alignItems: "center", justifyContent: "center", gap: 7, boxShadow: isDark ? "0 4px 16px rgba(232,114,12,0.4)" : "0 4px 16px rgba(10,22,40,0.25)", transition: "all 0.2s" }}
+                  onMouseEnter={e => { (e.currentTarget as HTMLElement).style.opacity = "0.9"; }}
+                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.opacity = "1"; }}
+                >
+                  {plan.cta} <ArrowRight size={14} />
+                </button>
+              )}
+
+              {/* Features list */}
+              <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                {plan.features.map((f, i) => (
+                  <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 9 }}>
+                    {f.included
+                      ? <Check size={13} style={{ color: checkColor, flexShrink: 0, marginTop: 2 }} />
+                      : <X size={13} style={{ color: xColor, flexShrink: 0, marginTop: 2 }} />}
+                    <span style={{ fontFamily: sans, fontSize: "0.78rem", color: f.included ? textFeat : textSub, lineHeight: 1.5 }}>
+                      {f.text}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
-      {/* Social proof */}
-      <div
-        className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-14 p-5 rounded-2xl text-center"
-        style={{ background: "rgba(13,27,62,0.4)", border: "1px solid rgba(99,102,241,0.08)" }}
-      >
+      {/* ── Social proof stats ── */}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 12, marginBottom: 48, background: white, border: `1px solid ${gray200}`, borderRadius: 16, padding: "20px 16px" }}>
         {[
-          { val: "25,000+", label: "Active Aspirants", icon: <Trophy size={18} /> },
-          { val: "50,000+", label: "PYQs in Database", icon: <BookOpen size={18} /> },
-          { val: "4.8★", label: "Average Rating", icon: <Star size={18} /> },
-          { val: "98%", label: "User Satisfaction", icon: <Shield size={18} /> },
+          { val: "25,000+", label: "Active Aspirants", icon: <Trophy size={18} color={orange} /> },
+          { val: "50,000+", label: "PYQs in Database", icon: <BookOpen size={18} color={orange} /> },
+          { val: "4.8★",    label: "Average Rating",   icon: <Star size={18} color={orange} /> },
+          { val: "98%",     label: "User Satisfaction", icon: <Shield size={18} color={orange} /> },
         ].map((s) => (
-          <div key={s.label} className="flex flex-col items-center gap-1">
-            <div style={{ color: "var(--saffron-400)" }}>{s.icon}</div>
-            <p className="text-xl font-bold" style={{ fontFamily: "Outfit", color: "var(--white)" }}>{s.val}</p>
-            <p className="text-xs" style={{ color: "var(--gray-500)" }}>{s.label}</p>
+          <div key={s.label} style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+            {s.icon}
+            <p style={{ fontFamily: head, fontWeight: 800, fontSize: "1.4rem", color: navy, margin: 0, lineHeight: 1 }}>{s.val}</p>
+            <p style={{ fontFamily: sans, fontSize: "0.74rem", color: gray500, margin: 0 }}>{s.label}</p>
           </div>
         ))}
       </div>
 
-      {/* FAQ */}
-      <div className="mb-10">
-        <h2 className="text-xl font-bold text-center mb-6" style={{ fontFamily: "Outfit", color: "var(--white)" }}>
+      {/* ── FAQ ── */}
+      <div style={{ marginBottom: 48 }}>
+        <h2 style={{ fontFamily: head, fontWeight: 800, fontSize: "1.4rem", color: navy, textAlign: "center", letterSpacing: "-0.01em", margin: "0 0 24px" }}>
           Frequently Asked Questions
         </h2>
-        <div className="flex flex-col gap-3 max-w-2xl mx-auto">
-          {FAQS.map((faq) => (
-            <FAQItem key={faq.q} {...faq} />
-          ))}
+        <div style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: 680, margin: "0 auto" }}>
+          {FAQS.map((faq) => <FAQItem key={faq.q} {...faq} />)}
         </div>
       </div>
 
-      {/* Bottom CTA */}
-      <div
-        className="text-center p-10 rounded-2xl"
-        style={{ background: "linear-gradient(135deg, rgba(255,153,51,0.08), rgba(99,102,241,0.06))", border: "1px solid rgba(255,153,51,0.15)" }}
-      >
-        <h3 className="text-xl font-bold mb-2" style={{ fontFamily: "Outfit", color: "var(--white)" }}>
+      {/* ── Bottom CTA ── */}
+      <div style={{ textAlign: "center", padding: "36px 32px", background: navy, borderRadius: 16, boxShadow: "0 8px 32px rgba(10,22,40,0.18)" }}>
+        <h3 style={{ fontFamily: head, fontWeight: 800, fontSize: "1.4rem", color: white, margin: "0 0 8px", letterSpacing: "-0.01em" }}>
           Ready to train for uncertainty?
         </h3>
-        <p className="text-sm mb-5" style={{ color: "var(--gray-300)" }}>
+        <p style={{ fontFamily: sans, fontSize: "0.88rem", color: "rgba(255,255,255,0.65)", margin: "0 0 22px", lineHeight: 1.7 }}>
           Join 25,000+ aspirants who chose analytical preparation over blind memorization.
         </p>
-        <button className="btn-primary">
-          <Zap size={16} />
-          Start Pro — ₹399/month
+        <button
+          style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "12px 28px", background: orange, color: white, fontFamily: sans, fontWeight: 700, fontSize: "0.9rem", borderRadius: 10, border: "none", cursor: "pointer", boxShadow: "0 6px 22px rgba(232,114,12,0.42)", transition: "all 0.2s" }}
+          onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "#f97316"; }}
+          onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = orange; }}
+        >
+          <Zap size={16} /> Start Pro — ₹399/month
         </button>
-        <p className="text-xs mt-3" style={{ color: "var(--gray-500)" }}>
+        <p style={{ fontFamily: sans, fontSize: "0.72rem", color: "rgba(255,255,255,0.4)", margin: "12px 0 0" }}>
           Cancel anytime. No questions asked.
         </p>
       </div>

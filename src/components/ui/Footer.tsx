@@ -57,7 +57,7 @@ export default function Footer() {
                   color: "var(--white)",
                 }}
               >
-                UPSC <span style={{ color: "var(--saffron-500)" }}>DNA</span>
+                PYQ<span style={{ color: "var(--saffron-500)" }}>Only</span>
               </span>
             </a>
             <p
@@ -172,7 +172,7 @@ export default function Footer() {
           style={{ borderTop: "1px solid rgba(99, 102, 241, 0.1)" }}
         >
           <p className="text-xs" style={{ color: "var(--gray-500)" }}>
-            © {currentYear} UPSC DNA. All rights reserved.
+            © {currentYear} PYQOnly. All rights reserved.
           </p>
           <p
             className="text-xs italic"

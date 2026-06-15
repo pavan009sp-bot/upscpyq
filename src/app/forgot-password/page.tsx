@@ -53,7 +53,7 @@ export default function ForgotPasswordPage() {
             className="text-xl font-bold tracking-tight"
             style={{ fontFamily: "Outfit, sans-serif", color: "var(--white)" }}
           >
-            UPSC <span style={{ color: "var(--saffron-500)" }}>DNA</span>
+            PYQ<span style={{ color: "var(--saffron-500)" }}>Only</span>
           </span>
         </a>
 

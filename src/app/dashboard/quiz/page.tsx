@@ -227,7 +227,7 @@ function QuizLanding({ quiz, questions, onStart }: {
               </h3>
             </div>
             <div className="flex flex-col gap-3 text-xs" style={{ color: "var(--gray-400)" }}>
-              <p>📋 Questions are hand-picked by UPSC DNA editors from the real question bank.</p>
+              <p>📋 Questions are hand-picked by PYQOnly editors from the real question bank.</p>
               <p>⏱️ Timer starts when you begin — manage your time wisely.</p>
               <p>💡 Explanation + Elimination Logic shown after each answer.</p>
               <p>🎯 UPSC marking scheme applies: +2 correct, −0.67 wrong.</p>
